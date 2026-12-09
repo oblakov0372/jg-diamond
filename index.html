@@ -69,13 +69,13 @@ a{color:inherit}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
 .stage>*{position:absolute}
 .through{inset:0;display:grid;place-items:center;text-align:center;color:var(--on-deep);pointer-events:none}
-.through .in{max-width:880px;padding:0 24px;opacity:0;transform:scale(.86)}
+.through .in{max-width:880px;padding:0 24px;opacity:0;transform:scale(.86);will-change:transform,opacity}
 .through .big{font:800 clamp(56px,11vw,160px)/.9 var(--f-display);letter-spacing:-.02em}
 .through .big span{color:var(--water-2)}
 .through p{margin-top:20px;font-size:clamp(17px,2vw,21px);color:var(--on-deep-muted)}
 .through .down{margin-top:26px;display:inline-block;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-2)}
 #wall{inset:0;width:100%;height:100%}
-#hole{left:0;top:0;border-radius:50%;background:radial-gradient(circle,var(--deep-2),var(--deep) 70%);transform:scale(0);will-change:transform;pointer-events:none}
+#hole{left:0;top:0;border-radius:50%;background:var(--deep);transform:scale(0);will-change:transform;pointer-events:none}
 #coreShadow{left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.5),rgba(0,0,0,0) 68%);opacity:0;will-change:transform,opacity;pointer-events:none}
 #core{border-radius:50%;transform-origin:50% 50%;will-change:transform}
 #crown{pointer-events:none;overflow:visible;transform-origin:50% 50%;will-change:transform}
@@ -84,7 +84,7 @@ a{color:inherit}
 #crown .seg{fill:var(--seg);stroke:var(--steel);stroke-width:.8}
 #crown .glint{fill:var(--steel-2)}
 #fx{inset:0;width:100%;height:100%;pointer-events:none}
-.hero{left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 92px);pointer-events:none}
+.hero{left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 92px);pointer-events:none;will-change:transform,opacity}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,560px) 1fr}
 .hero .copy{pointer-events:auto;display:grid;gap:22px;position:relative}
 .hero .copy::before{content:"";position:absolute;inset:-60px -120px -60px -400px;background:radial-gradient(closest-side,color-mix(in srgb,var(--wall) 85%,transparent),transparent);z-index:-1}
@@ -92,7 +92,7 @@ a{color:inherit}
 .hero h1 em{font-style:normal;color:var(--water)}
 .hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:46ch;color:var(--fg)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hint{bottom:calc(22px + env(safe-area-inset-bottom,0px));left:0;right:0;pointer-events:none}
+.hint{bottom:calc(22px + env(safe-area-inset-bottom,0px));left:0;right:0;pointer-events:none;will-change:opacity}
 .hint .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .phases{display:flex;gap:18px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .phases b{font-weight:500;color:inherit;transition:color .3s}
@@ -101,7 +101,7 @@ a{color:inherit}
 .scrolltip{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);display:flex;align-items:center;gap:8px}
 .scrolltip i{width:1px;height:28px;background:var(--fg);display:block;animation:tip 1.6s ease-in-out infinite;transform-origin:top}
 @keyframes tip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
-.hud{inset:0;pointer-events:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--fg)}
+.hud{inset:0;will-change:opacity;pointer-events:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--fg)}
 .dimline{position:absolute;height:14px;border-left:1px solid var(--fg);border-right:1px solid var(--fg)}
 .dimline::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:1px solid var(--fg)}
 .dimline span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:var(--wall);padding:0 6px;font-weight:500;white-space:nowrap}
@@ -235,17 +235,18 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
 .cut-read div{background:var(--bg);padding:12px 14px;min-width:0}
 .cut-read dt{font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .cut-read dd{margin:6px 0 0;font:700 22px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
-.cut-vis{margin:0;display:flex;justify-content:center;position:relative;overflow:hidden}
-#cutFx{position:absolute;left:0;top:0;pointer-events:none}
-.disk{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
-.cut-vis .disk svg{max-height:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cut-vis{margin:0 auto;position:relative;overflow:hidden;width:min(100%, calc((100svh - 110px) * 400 / 420));aspect-ratio:400/420}
+.cut-vis>*{position:absolute}
+#cWall{left:0;top:0;width:100%;height:95.238%}
+.cfloor{left:0;right:0;bottom:0;height:4.762%;background:var(--wall-2)}
+.chole{left:34.25%;top:25.238%;width:31.5%;height:70%;background:var(--deep);display:grid;place-items:center}
+#cDone{font:800 clamp(18px,3vw,30px) var(--f-display);color:var(--spark);opacity:0;will-change:opacity}
+#cBlock{left:34.25%;top:25.238%;width:31.5%;height:70%;transform-origin:50% 50%;will-change:transform,opacity}
+#cutSvg{inset:0;width:100%;height:100%;overflow:visible}
+#cutFx{left:0;top:0;pointer-events:none}
+.disk{left:0;top:0;will-change:transform,opacity;pointer-events:none}
+.cut-vis .disk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #cSpin{will-change:transform}
-.cut-vis svg{width:100%;height:auto;max-height:calc(100svh - 110px);display:block}
-.cwall{fill:var(--wall)}
-.cfloor{fill:var(--wall-2)}
-.chole{fill:var(--deep)}
-.cdone{font:800 30px var(--f-display);fill:var(--spark);opacity:0}
-#cBlock{transform-box:fill-box;transform-origin:center}
 .cmark{fill:none;stroke:var(--water);stroke-width:1.6;stroke-dasharray:7 6}
 .cpath{fill:none;stroke:var(--deep);stroke-width:4.5}
 .cdl{stroke:var(--fg);stroke-width:1}
@@ -270,7 +271,7 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
   .cut-read{margin-top:14px}
   .cut-read div{padding:10px 12px}
   .cut-read dd{font-size:18px}
-  .cut-vis svg{max-height:calc(100svh - 290px)}
+  .cut-vis{width:min(100%, calc((100svh - 290px) * 400 / 420))}
   .cut-list{grid-template-columns:1fr 1fr}
 }
 @media (max-width:599px){.cut-list{grid-template-columns:1fr;padding-bottom:80px}}
@@ -483,15 +484,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               <div><dt>Отвор</dt><dd>90×210</dd></div>
             </dl>
           </div>
-          <figure class="cut-vis">
+          <figure class="cut-vis" id="cutFig">
+            <canvas id="cWall" aria-hidden="true"></canvas>
+            <div class="cfloor"></div>
+            <div class="chole"><span id="cDone">90×210</span></div>
+            <canvas id="cBlock" aria-hidden="true"></canvas>
             <svg id="cutSvg" viewBox="0 0 400 420" role="img" aria-label="Машина с диамантен диск изрязва отвор за врата в бетонна стена">
-              <defs><pattern id="cutAgg" width="90" height="90" patternUnits="userSpaceOnUse"></pattern></defs>
-              <rect width="400" height="400" class="cwall"/>
-              <rect width="400" height="400" fill="url(#cutAgg)"/>
-              <rect y="400" width="400" height="20" class="cfloor"/>
-              <rect x="137" y="106" width="126" height="294" class="chole"/>
-              <text x="200" y="262" text-anchor="middle" class="cdone" id="cDone">90×210</text>
-              <g id="cBlock"><rect x="137" y="106" width="126" height="294" class="cwall"/><rect x="137" y="106" width="126" height="294" fill="url(#cutAgg)"/></g>
               <path class="cmark" d="M137 400 V106 H263 V400"/>
               <path id="cPath" class="cpath" d="M137 400 V106 H263 V400"/>
               <line x1="137" y1="80" x2="263" y2="80" class="cdl"/><line x1="137" y1="74" x2="137" y2="86" class="cdl"/><line x1="263" y1="74" x2="263" y2="86" class="cdl"/>
@@ -722,7 +720,8 @@ const gDepth = $('#gDepth'), gBar = $('#gBar'), gRpm = $('#gRpm'), gWater = $('#
 const ph = [$('#ph1'), $('#ph2'), $('#ph3')];
 let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R = 0, K = 0, wctx, cctx, fctx, crot = null;
 const hole = $('#hole'), coreShadow = $('#coreShadow'), hintEl = $('.hint');
-let crownSc = 1, RM = 0, colW = [0, 0, 0], colS = [0, 0, 0], fxDirty = false;
+let crownSc = 1, RM = 0, colW = [0, 0, 0], colS = [0, 0, 0], fxDirty = false, progS = 0;
+const st = (el, v) => { if (el.textContent !== v) el.textContent = v; };
 let prog = 0, vel = 0, lastY = scrollY, spin = 60, ang = 0, acc = 0, last = 0, running = false;
 const P = [];
 
@@ -757,22 +756,23 @@ function layout() {
   fx.width = W; fx.height = H; fctx = fx.getContext('2d');   // частинкам ретина не потрібна
   colW = hex(cssv('--water')); colS = hex(cssv('--wall-2'));
   RM = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 30;
-  Object.assign(hole.style, { width: 2 * RM + 'px', height: 2 * RM + 'px', left: CX - RM + 'px', top: CY - RM + 'px' });
+  Object.assign(hole.style, { width: 2 * R + 'px', height: 2 * R + 'px', left: CX - R + 'px', top: CY - R + 'px' });
   const sh = 2.6 * R; Object.assign(coreShadow.style, { width: sh + 'px', height: sh + 'px', left: CX - sh / 2 + 'px', top: CY - sh / 2 + 'px' });
   buildCrown();
   Object.assign(dimline.style, { width: 2 * R + 'px', left: CX - R + 'px', top: CY - R * 1.2 - 26 + 'px' });
   if (desk) Object.assign(gauge.style, { left: CX + R * 1.25 + 14 + 'px', top: CY - 40 + 'px', width: '' });
   else Object.assign(gauge.style, { left: '16px', top: CY + R * 1.08 + 18 + 'px', width: W - 32 + 'px' });
   P.length = 0;
+  progS = progressOf(drill);
   update();
 }
 
 function progressOf(el) { const r = el.getBoundingClientRect(), total = el.offsetHeight - innerHeight; return total > 0 ? clamp(-r.top / total, 0, 1) : 0; }
 
 function update() {
-  const p = prog = progressOf(drill);
+  const p = prog = progS;
   const dP = inv(.02, .28, p), kg = K * inv(0, .04, p), pull = inv(.28, .38, p), ext = inv(.38, .58, p), open = ease(inv(.58, .9, p));
-  hole.style.transform = `scale(${(p < .005 ? 0 : lerp(R, RM, open) / RM).toFixed(4)})`;
+  hole.style.transform = `scale(${(p < .005 ? 0 : lerp(R, RM, open) / R).toFixed(4)})`;
   const e = ease(ext), sc = (R - kg) / R * (1 + .28 * e);
   core.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(e * 14).toFixed(1)}deg)`;
   coreShadow.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75 + 34 * e).toFixed(1)}px) scale(${(1 + .28 * e).toFixed(3)})`;
@@ -788,10 +788,10 @@ function update() {
   hintEl.style.opacity = (1 - inv(.7, .86, p)).toFixed(3);
   tip.style.visibility = p > .02 ? 'hidden' : 'visible';
   const depth = Math.round(dP * 250);
-  gDepth.textContent = depth + ' мм';
+  st(gDepth, depth + ' мм');
   gBar.style.transform = `scaleX(${dP.toFixed(3)})`;
-  gRpm.textContent = p > .01 && p < .28 ? '590/мин' : '0';
-  gWater.textContent = p < .28 ? 'подаване' : 'стоп';
+  st(gRpm, p > .01 && p < .28 ? '590/мин' : '0');
+  st(gWater, p < .28 ? 'подаване' : 'стоп');
   const phase = p < .28 ? 0 : p < .58 ? 1 : 2;
   ph.forEach((b, i) => b.classList.toggle('on', i === phase));
 }
@@ -800,11 +800,14 @@ function emit() {
   const a = Math.random() * Math.PI * 2, r = R + K * .3, x = CX + Math.cos(a) * r, y = CY + Math.sin(a) * r;
   const sp = .8 + Math.random() * 2.4, t = clamp(spin / 900, 0, 1) * 2.2, water = Math.random() < .62;
   P.push({ x, y, vx: Math.cos(a) * sp - Math.sin(a) * t, vy: Math.sin(a) * sp + Math.cos(a) * t - .6, l: 1, d: .012 + Math.random() * .02, s: water ? 1 + Math.random() * 2 : .7 + Math.random() * 1.5, w: water });
-  if (P.length > 320) P.shift();
+  if (P.length > 160) P.shift();
 }
 
 function frame(t) {
   const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+  // скрол на iOS приходить ривками: прогрес плавно доганяє його щокадру
+  const tgt = progressOf(drill), np = reduce || Math.abs(tgt - progS) < .0004 ? tgt : progS + (tgt - progS) * (1 - Math.pow(.8, dt * 60 || 1));
+  if (np !== progS) { progS = np; update(); }
   const drilling = prog > .02 && prog < .28;
   const target = prog < .28 ? 70 + (drilling ? 420 : 0) + 900 * clamp(vel / 40, 0, 1) : 0;
   spin = lerp(spin, target, .06); ang = (ang + spin * dt) % 360;
@@ -813,13 +816,14 @@ function frame(t) {
   if (!reduce) {
     acc += prog < .28 ? .25 + (drilling ? 1.6 : 0) + 7 * clamp(vel / 40, 0, 1) : 0;
     while (acc >= 1) { emit(); acc--; }
-    const cw = colW, cs = colS;
+    const sw = rgba(colW, 1), ss = rgba(colS, 1);
     for (let i = P.length - 1; i >= 0; i--) {
       const q = P[i]; q.vy += .07; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.l -= q.d;
       if (q.l <= 0 || q.y > H + 20) { P.splice(i, 1); continue; }
-      fctx.fillStyle = rgba(q.w ? cw : cs, (q.w ? .75 : .9) * q.l);
-      fctx.beginPath(); fctx.arc(q.x, q.y, q.s, 0, 7); fctx.fill();
+      fctx.globalAlpha = (q.w ? .75 : .9) * q.l; fctx.fillStyle = q.w ? sw : ss;
+      fctx.fillRect(q.x - q.s, q.y - q.s, 2 * q.s, 2 * q.s);
     }
+    fctx.globalAlpha = 1;
   }
   fxDirty = P.length > 0;
   vel *= .9;
@@ -864,7 +868,7 @@ const vcon = d => clamp(7 - d / 90, 1.2, 7);                    // см/хв у 
   const pat = $('#aggD'), R2 = rng(5); let s = '';
   for (let i = 0; i < 60; i++) { const r = .8 + Math.pow(R2(), 3) * 5; s += `<ellipse cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * (.6 + R2() * .4)).toFixed(1)}" style="fill:var(--wall-2)" opacity="${(.35 + R2() * .4).toFixed(2)}"/>`; }
   for (let i = 0; i < 26; i++) s += `<circle cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" r="${(.5 + R2()).toFixed(1)}" style="fill:var(--deep)" opacity=".35"/>`;
-  pat.innerHTML = s; $('#cutAgg').innerHTML = s;
+  pat.innerHTML = s;
   let ru = '';
   for (let x = 0; x <= 600; x += 10) {
     const big = x % 100 === 0, mid = x % 50 === 0;
@@ -1117,8 +1121,8 @@ if (!reduce) {
 $('#orderForm').addEventListener('submit', e => { e.preventDefault(); $('#sent').hidden = false; });
 
 /* ================= рязане: диск по контуру скролом ================= */
-const cutPin = $('#cutPin'), cutSvg = $('#cutSvg'), cutFig = cutSvg.parentElement, cPath = $('#cPath'), cDisk = $('#cDisk'), cSpin = $('#cSpin');
-const cBlock = $('#cBlock'), cDone = $('#cDone'), cLenEl = $('#cLen'), cfx = $('#cutFx'), cfctx = cfx.getContext('2d');
+const cutPin = $('#cutPin'), cutFig = $('#cutFig'), cPath = $('#cPath'), cDisk = $('#cDisk'), cSpin = $('#cSpin');
+const cWall = $('#cWall'), cBlock = $('#cBlock'), cDone = $('#cDone'), cLenEl = $('#cLen'), cfx = $('#cutFx'), cfctx = cfx.getContext('2d');
 const CL = cPath.getTotalLength();
 cPath.style.strokeDasharray = CL;
 (function () {
@@ -1128,51 +1132,60 @@ cPath.style.strokeDasharray = CL;
   cSpin.innerHTML = g + '<circle r="11" class="dhub"/><circle r="3.5" class="dbolt"/>';
 })();
 const CP = [];
-let cutP = -1, cutVel = 0, cAng = 0, cAcc = 0, cLast = 0, cutRun = false, cPt = { x: 137, y: 400 }, cK = 1, cOX = 0, cOY = 0, cfxDirty = false;
+let cutP = -1, cutS = 0, cutVel = 0, cAng = 0, cAcc = 0, cLast = 0, cutRun = false, cPt = { x: 137, y: 400 }, cK = 1, cFW = 0, cFH = 0, cfxDirty = false;
 
-// координати SVG → пікселі фігури: диск і бризки живуть в окремих шарах, SVG стіни не перемальовується щокадру
-function sizeCut() {
-  const f = cutFig.getBoundingClientRect(), r = cutSvg.getBoundingClientRect();
-  cK = Math.min(r.width / 400, r.height / 420);
-  cOX = r.left - f.left + (r.width - 400 * cK) / 2; cOY = r.top - f.top + (r.height - 420 * cK) / 2;
-  cfx.width = Math.round(f.width); cfx.height = Math.round(f.height);
+// стіна і вирізаний блок малюються один раз, далі рухаються лише transform/opacity
+function sizeCut(force) {
+  const fw = cutFig.clientWidth, fh = cutFig.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+  if (!fw || (!force && fw === cFW && fh === cFH)) return;
+  cFW = fw; cFH = fh; cK = fw / 400;
+  const wh = fh * 400 / 420;
+  cWall.width = Math.round(fw * d); cWall.height = Math.round(wh * d);
+  const wc = cWall.getContext('2d'); wc.setTransform(d, 0, 0, d, 0, 0); concrete(wc, fw, wh, 23);
+  cBlock.width = Math.round(126 * cK * d); cBlock.height = Math.round(294 * cK * d);
+  cBlock.getContext('2d').drawImage(cWall, 137 * cK * d, 106 * cK * d, 126 * cK * d, 294 * cK * d, 0, 0, cBlock.width, cBlock.height);
+  cfx.width = Math.round(fw); cfx.height = Math.round(fh);
   cDisk.style.width = cDisk.style.height = 132 * cK + 'px';
-  cutP = -1;
+  cutP = -1; updCut(cutS);
 }
 
-function updCut() {
-  const p = reduce ? 1 : progressOf(cutPin);
+function updCut(p) {
   if (p === cutP) return;
   cutP = p;
   const c = inv(.06, .72, p), e = ease(inv(.76, .94, p));
   cPath.style.strokeDashoffset = (CL * (1 - c)).toFixed(1);
   cPt = cPath.getPointAtLength(CL * c);
-  cDisk.style.transform = `translate(${(cOX + (cPt.x - 66) * cK).toFixed(1)}px, ${(cOY + (cPt.y - 66) * cK).toFixed(1)}px)`;
+  cDisk.style.transform = `translate(${((cPt.x - 66) * cK).toFixed(1)}px, ${((cPt.y - 66) * cK).toFixed(1)}px)`;
   cDisk.style.opacity = (1 - inv(.72, .8, p)).toFixed(3);
-  cBlock.style.transform = `translateY(${(30 * e).toFixed(1)}px) scale(${(1 + .1 * e).toFixed(3)})`;
+  cBlock.style.transform = `translateY(${(30 * cK * e).toFixed(1)}px) scale(${(1 + .1 * e).toFixed(3)})`;
   cBlock.style.opacity = (1 - e).toFixed(3);
   cDone.style.opacity = e.toFixed(3);
-  cLenEl.textContent = `${fmt1(c * 5.1)} м`;
+  st(cLenEl, `${fmt1(c * 5.1)} м`);
 }
 
 function spawnCut() {
   const a = Math.PI * (.1 + Math.random() * .8), sp = (1.5 + Math.random() * 3) * cK * 1.3, dir = Math.random() < .5 ? 1 : -1, w = Math.random() < .65;
-  CP.push({ x: cOX + (cPt.x + Math.cos(a) * 54) * cK, y: cOY + (cPt.y + Math.sin(a) * 54) * cK, vx: -Math.sin(a) * sp * dir + (Math.random() - .5), vy: -Math.random() * 2.2, w, s: (w ? 1.6 + Math.random() * 1.8 : 1 + Math.random() * 1.2) * cK * 1.3, l: 1 });
-  if (CP.length > 160) CP.shift();
+  CP.push({ x: (cPt.x + Math.cos(a) * 54) * cK, y: (cPt.y + Math.sin(a) * 54) * cK, vx: -Math.sin(a) * sp * dir + (Math.random() - .5), vy: -Math.random() * 2.2, w, s: (w ? 1.2 + Math.random() * 1.4 : .8 + Math.random()) * cK * 1.3, l: 1 });
+  if (CP.length > 100) CP.shift();
 }
 
 function cutFrame(t) {
   const dt = Math.min(.05, (t - (cLast || t)) / 1000); cLast = t;
-  const active = cutP > .06 && cutP < .72, v = clamp(cutVel / 40, 0, 1);
+  const tgt = progressOf(cutPin);
+  cutS = Math.abs(tgt - cutS) < .0004 ? tgt : cutS + (tgt - cutS) * (1 - Math.pow(.8, dt * 60 || 1));
+  updCut(cutS);
+  const active = cutS > .06 && cutS < .72, v = clamp(cutVel / 40, 0, 1);
   cAng = (cAng + (active ? 700 + 1400 * v : 90) * dt) % 360;
   cSpin.style.transform = `rotate(${cAng.toFixed(1)}deg)`;
   if (cfxDirty) cfctx.clearRect(0, 0, cfx.width, cfx.height);
-  if (active) { cAcc += .3 + 3 * v; while (cAcc >= 1) { spawnCut(); cAcc--; } }
+  if (active) { cAcc += .3 + 2.5 * v; while (cAcc >= 1) { spawnCut(); cAcc--; } }
+  const sw = rgba(colW, 1), ss = rgba(colS, 1);
   for (let i = CP.length - 1; i >= 0; i--) {
     const q = CP[i]; q.vy += .22; q.x += q.vx; q.y += q.vy; q.l -= .025;
     if (q.l <= 0) { CP.splice(i, 1); continue; }
-    cfctx.fillStyle = rgba(q.w ? colW : colS, .85 * q.l); cfctx.beginPath(); cfctx.arc(q.x, q.y, q.s * q.l, 0, 7); cfctx.fill();
+    cfctx.globalAlpha = .85 * q.l; cfctx.fillStyle = q.w ? sw : ss; cfctx.fillRect(q.x - q.s, q.y - q.s, 2 * q.s, 2 * q.s);
   }
+  cfctx.globalAlpha = 1;
   cfxDirty = CP.length > 0;
   cutVel *= .9;
   if (cutRun) requestAnimationFrame(cutFrame);
@@ -1183,16 +1196,16 @@ if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = cutRun
 let ticking = false;
 function onScroll() {
   const dy = Math.abs(scrollY - lastY); vel += dy; cutVel += dy; lastY = scrollY;
-  if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); updSteps(); updCut(); }); }
+  if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; updSteps(); }); }
 }
 addEventListener('scroll', onScroll, { passive: true });
 let rt = 0;
-addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (stage.clientWidth !== W || stage.clientHeight !== H) layout(); sizeSteps(); updSteps(); sizeCut(); updCut(); }, 150); });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { layout(); });
-new MutationObserver(() => layout()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (stage.clientWidth !== W || stage.clientHeight !== H) layout(); sizeSteps(); updSteps(); sizeCut(); }, 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { layout(); sizeCut(true); });
+new MutationObserver(() => { layout(); sizeCut(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-renderDia(); renderCalc(); layout(); sizeSteps(); updSteps(); sizeCut(); updCut();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sizeSteps(); updSteps(); sizeCut(); updCut(); });
+renderDia(); renderCalc(); layout(); sizeSteps(); updSteps(); cutS = reduce ? 1 : progressOf(cutPin); sizeCut(true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sizeSteps(); updSteps(); sizeCut(); });
 })();
 </script>
 
