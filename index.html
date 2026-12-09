@@ -69,13 +69,13 @@ a{color:inherit}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
 .stage>*{position:absolute}
 .through{inset:0;display:grid;place-items:center;text-align:center;color:var(--on-deep);pointer-events:none}
-.through .in{max-width:880px;padding:0 24px;opacity:0;transform:scale(.86);will-change:transform,opacity}
+.through .in{max-width:880px;padding:0 24px;opacity:0;transform:translateY(30px);will-change:transform,opacity}
 .through .big{font:800 clamp(56px,11vw,160px)/.9 var(--f-display);letter-spacing:-.02em}
 .through .big span{color:var(--water-2)}
 .through p{margin-top:20px;font-size:clamp(17px,2vw,21px);color:var(--on-deep-muted)}
 .through .down{margin-top:26px;display:inline-block;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-2)}
 #wall{inset:0;width:100%;height:100%}
-#hole{left:0;top:0;border-radius:50%;background:var(--deep);transform:scale(0);will-change:transform;pointer-events:none}
+#hole{left:0;top:0;transform:scale(0);will-change:transform;pointer-events:none}
 #coreShadow{left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.5),rgba(0,0,0,0) 68%);opacity:0;will-change:transform,opacity;pointer-events:none}
 #core{border-radius:50%;transform-origin:50% 50%;will-change:transform}
 #crown{pointer-events:none;overflow:visible;transform-origin:50% 50%;will-change:transform}
@@ -379,10 +379,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="drill" id="top" aria-label="Диамантено пробиване">
     <div class="stage">
       <canvas id="wall" aria-hidden="true"></canvas>
-      <div id="hole" aria-hidden="true"></div>
+      <canvas id="hole" aria-hidden="true"></canvas>
       <div id="coreShadow" aria-hidden="true"></div>
       <canvas id="core" aria-hidden="true"></canvas>
-      <svg id="crown" aria-hidden="true"></svg>
+      <canvas id="crown" aria-hidden="true"></canvas>
       <canvas id="fx" aria-hidden="true"></canvas>
       <div class="through" aria-hidden="true">
         <div class="in">
@@ -722,20 +722,26 @@ let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R = 0, K = 0, wctx, cctx, fctx, crot 
 const hole = $('#hole'), coreShadow = $('#coreShadow'), hintEl = $('.hint');
 let crownSc = 1, RM = 0, colW = [0, 0, 0], colS = [0, 0, 0], fxDirty = false, progS = 0;
 const st = (el, v) => { if (el.textContent !== v) el.textContent = v; };
+// доганяння скролу з лімітом швидкості: різкий свайп не проганяє сцену за пів секунди
+const chase = (cur, tgt, dt) => { const d = tgt - cur, f = (dt || 1 / 60); if (Math.abs(d) < .0004) return tgt; return cur + clamp(d * (1 - Math.pow(.86, f * 60)), -.5 * f, .5 * f); };
 let prog = 0, vel = 0, lastY = scrollY, spin = 60, ang = 0, acc = 0, last = 0, running = false;
 const P = [];
 
 function buildCrown() {
-  const k = K / R * 100, n = 16; let segs = '', glints = '';
-  for (let i = 0; i < n; i++) {
-    const a = i * 360 / n;
-    segs += `<rect class="seg" x="-8.5" y="${(-100 - 3).toFixed(1)}" width="17" height="${(k + 6).toFixed(1)}" rx="1.4" transform="rotate(${a})"/>`;
-    glints += `<circle class="glint" cx="${(-4 + (i % 3) * 4)}" cy="${(-100 + 1 + (i % 2) * 2).toFixed(1)}" r=".9" transform="rotate(${a})"/>`;
+  const s = 2.4 * R, px = Math.round(s * DPR), u = R / 100 * DPR, k = K / R * 100;
+  crown.width = px; crown.height = px;
+  Object.assign(crown.style, { width: s + 'px', height: s + 'px', left: CX - s / 2 + 'px', top: CY - s / 2 + 'px' });
+  const g = crown.getContext('2d'), steel = cssv('--steel'), steel2 = cssv('--steel-2'), seg = cssv('--seg');
+  g.translate(px / 2, px / 2);
+  g.strokeStyle = steel; g.lineWidth = k * u; g.beginPath(); g.arc(0, 0, (100 - k / 2) * u, 0, 7); g.stroke();
+  for (let i = 0; i < 16; i++) {
+    g.save(); g.rotate(i * Math.PI / 8);
+    g.fillStyle = seg; g.strokeStyle = steel; g.lineWidth = .8 * u;
+    g.beginPath(); g.rect(-8.5 * u, -103 * u, 17 * u, (k + 6) * u); g.fill(); g.stroke();
+    g.fillStyle = steel2; g.beginPath(); g.arc((-4 + (i % 3) * 4) * u, (-99 + (i % 2) * 2) * u, .9 * u, 0, 7); g.fill();
+    g.restore();
   }
-  crown.setAttribute('viewBox', '-120 -120 240 240');
-  crown.innerHTML = `<g id="crot"><circle class="tube" r="${(100 - k / 2).toFixed(2)}" fill="none" stroke-width="${k.toFixed(2)}"/>${segs}${glints}<circle class="tube-in" r="${(100 - k).toFixed(2)}" fill="none" stroke-width="1.4"/></g>`;
-  crot = $('#crot');
-  const s = 2.4 * R; Object.assign(crown.style, { width: s + 'px', height: s + 'px', left: CX - s / 2 + 'px', top: CY - s / 2 + 'px' });
+  g.strokeStyle = cssv('--deep'); g.lineWidth = 1.4 * u; g.beginPath(); g.arc(0, 0, (100 - k) * u, 0, 7); g.stroke();
 }
 
 function layout() {
@@ -756,7 +762,9 @@ function layout() {
   fx.width = W; fx.height = H; fctx = fx.getContext('2d');   // частинкам ретина не потрібна
   colW = hex(cssv('--water')); colS = hex(cssv('--wall-2'));
   RM = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 30;
-  Object.assign(hole.style, { width: 2 * R + 'px', height: 2 * R + 'px', left: CX - R + 'px', top: CY - R + 'px' });
+  const hp = Math.round(Math.min(2 * RM, 2400)); hole.width = hole.height = hp;
+  const hg = hole.getContext('2d'); hg.fillStyle = cssv('--deep'); hg.beginPath(); hg.arc(hp / 2, hp / 2, hp / 2, 0, 7); hg.fill();
+  Object.assign(hole.style, { width: 2 * RM + 'px', height: 2 * RM + 'px', left: CX - RM + 'px', top: CY - RM + 'px' });
   const sh = 2.6 * R; Object.assign(coreShadow.style, { width: sh + 'px', height: sh + 'px', left: CX - sh / 2 + 'px', top: CY - sh / 2 + 'px' });
   buildCrown();
   Object.assign(dimline.style, { width: 2 * R + 'px', left: CX - R + 'px', top: CY - R * 1.2 - 26 + 'px' });
@@ -772,16 +780,16 @@ function progressOf(el) { const r = el.getBoundingClientRect(), total = el.offse
 function update() {
   const p = prog = progS;
   const dP = inv(.02, .28, p), kg = K * inv(0, .04, p), pull = inv(.28, .38, p), ext = inv(.38, .58, p), open = ease(inv(.58, .9, p));
-  hole.style.transform = `scale(${(p < .005 ? 0 : lerp(R, RM, open) / R).toFixed(4)})`;
+  hole.style.transform = `scale(${(p < .005 ? 0 : lerp(R, RM, open) / RM).toFixed(4)})`;
   const e = ease(ext), sc = (R - kg) / R * (1 + .28 * e);
   core.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(e * 14).toFixed(1)}deg)`;
-  coreShadow.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75 + 34 * e).toFixed(1)}px) scale(${(1 + .28 * e).toFixed(3)})`;
+  coreShadow.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75 + 34 * e).toFixed(1)}px)`;
   coreShadow.style.opacity = (e * (1 - inv(.85, 1, ext))).toFixed(3);
   core.style.opacity = (1 - inv(.85, 1, ext)).toFixed(3);
   crown.style.opacity = (1 - pull).toFixed(3);
   crownSc = 1 - .07 * dP + .45 * ease(pull);
   thIn.style.opacity = inv(.68, .86, p).toFixed(3);
-  thIn.style.transform = `scale(${lerp(.86, 1, open).toFixed(3)})`;
+  thIn.style.transform = `translateY(${(30 * (1 - open)).toFixed(1)}px)`;
   hero.style.opacity = (1 - inv(.2, .36, p)).toFixed(3);
   hero.style.transform = `translateY(${(-50 * inv(.2, .36, p)).toFixed(1)}px)`;
   hud.style.opacity = (1 - inv(.42, .58, p)).toFixed(3);
@@ -806,7 +814,7 @@ function emit() {
 function frame(t) {
   const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
   // скрол на iOS приходить ривками: прогрес плавно доганяє його щокадру
-  const tgt = progressOf(drill), np = reduce || Math.abs(tgt - progS) < .0004 ? tgt : progS + (tgt - progS) * (1 - Math.pow(.8, dt * 60 || 1));
+  const tgt = progressOf(drill), np = reduce ? tgt : chase(progS, tgt, dt);
   if (np !== progS) { progS = np; update(); }
   const drilling = prog > .02 && prog < .28;
   const target = prog < .28 ? 70 + (drilling ? 420 : 0) + 900 * clamp(vel / 40, 0, 1) : 0;
@@ -830,7 +838,7 @@ function frame(t) {
   if (running) requestAnimationFrame(frame);
 }
 
-new IntersectionObserver(es => { es.forEach(e => { const was = running; running = e.isIntersecting; if (running && !was) { last = 0; requestAnimationFrame(frame); } }); }).observe(drill);
+new IntersectionObserver(es => { es.forEach(e => { const was = running; running = e.isIntersecting; if (running && !was) { last = 0; requestAnimationFrame(frame); } if (!running) { progS = progressOf(drill); update(); } }); }).observe(drill);
 
 /* ================= діаметр ================= */
 const CROWNS = [12, 14, 16, 18, 20, 22, 25, 28, 32, 35, 42, 52, 62, 68, 72, 82, 92, 102, 112, 122, 132, 142, 152, 162, 182, 202, 225, 250, 275, 300, 325, 350, 400, 450, 500];
@@ -1172,7 +1180,7 @@ function spawnCut() {
 function cutFrame(t) {
   const dt = Math.min(.05, (t - (cLast || t)) / 1000); cLast = t;
   const tgt = progressOf(cutPin);
-  cutS = Math.abs(tgt - cutS) < .0004 ? tgt : cutS + (tgt - cutS) * (1 - Math.pow(.8, dt * 60 || 1));
+  cutS = chase(cutS, tgt, dt);
   updCut(cutS);
   const active = cutS > .06 && cutS < .72, v = clamp(cutVel / 40, 0, 1);
   cAng = (cAng + (active ? 700 + 1400 * v : 90) * dt) % 360;
@@ -1190,7 +1198,7 @@ function cutFrame(t) {
   cutVel *= .9;
   if (cutRun) requestAnimationFrame(cutFrame);
 }
-if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = cutRun; cutRun = e.isIntersecting; if (cutRun && !was) { cLast = 0; requestAnimationFrame(cutFrame); } })).observe(cutPin);
+if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = cutRun; cutRun = e.isIntersecting; if (cutRun && !was) { cLast = 0; requestAnimationFrame(cutFrame); } if (!cutRun) { cutS = progressOf(cutPin); updCut(cutS); } })).observe(cutPin);
 
 /* ================= скрол і ресайз ================= */
 let ticking = false;
