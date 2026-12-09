@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Диамантено пробиване на отвори в бетон, тухла и камък, Ø12–500 мм. Калкулатор на цената по диаметър, материал и дебелина на стената.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%2313798E' stroke-width='3'/%3E%3Ccircle cx='14' cy='14' r='5' fill='%2313798E'/%3E%3C/svg%3E">
+<title>Керн Диамантено Пробиване</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tektur:wght@500;700;800&display=swap">
+<style>
+/* Layout: креслення по бетону — розмірні лінії, знак Ø і міліметри задають ритм; темна порожнина отвору як другий план сторінки */
+:root{
+  --bg:#E2E3DE; --bg-2:#D3D6D0; --fg:#15191B; --muted:#4F5757; --line:#B2B7B0;
+  --deep:#192024; --deep-2:#232C31; --on-deep:#E6ECEA; --on-deep-muted:#9AA6A7;
+  --water:#13798E; --water-2:#5CC4D6; --spark:#C9561F; --steel:#86929A; --steel-2:#C4CCCF;
+  --wall:#BDC0B9; --wall-2:#9EA29A; --paper:#ECEDE9; --seg:#2A3034;
+  --f-display:"Tektur","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121618; --bg-2:#1A2023; --fg:#E4E8E6; --muted:#9AA4A4; --line:#2E373A;
+  --deep:#0A0D0F; --deep-2:#151C20; --on-deep:#E4EBE9; --on-deep-muted:#8E9B9C;
+  --water:#4DB6CA; --water-2:#7FD6E4; --spark:#FF7A3A; --steel:#9AA5AA; --steel-2:#CBD3D6;
+  --wall:#4B504E; --wall-2:#373C3A; --paper:#191E20; --seg:#0E1214; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121618; --bg-2:#1A2023; --fg:#E4E8E6; --muted:#9AA4A4; --line:#2E373A;
+  --deep:#0A0D0F; --deep-2:#151C20; --on-deep:#E4EBE9; --on-deep-muted:#8E9B9C;
+  --water:#4DB6CA; --water-2:#7FD6E4; --spark:#FF7A3A; --steel:#9AA5AA; --steel-2:#CBD3D6;
+  --wall:#4B504E; --wall-2:#373C3A; --paper:#191E20; --seg:#0E1214; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--water);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--f-body);padding:15px 20px;border-radius:3px;border:1.5px solid var(--fg);background:var(--fg);color:var(--bg);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.btn .o{width:14px;height:14px;border:2px solid currentColor;border-radius:50%;position:relative;flex:none}
+.btn .o::after{content:"";position:absolute;inset:-2px;border-top:2px solid currentColor;transform:rotate(-45deg) scaleX(1.3)}
+
+/* ---------- header ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--f-display);letter-spacing:.06em}
+.logo svg{width:28px;height:28px}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--fg)}
+.top .btn{padding:11px 14px;font-size:14px}
+@media (max-width:860px){.nav{display:none}.top .btn{margin-left:auto}}
+
+/* ---------- drill hero ---------- */
+.drill{position:relative;height:240vh;background:var(--deep)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
+.stage>*{position:absolute}
+.through{inset:0;display:grid;place-items:center;text-align:center;color:var(--on-deep);background:radial-gradient(circle at var(--tx,70%) var(--ty,53%),var(--deep-2),var(--deep) 60%)}
+.through .in{max-width:880px;padding:0 24px;opacity:0;transform:scale(.86)}
+.through .big{font:800 clamp(56px,11vw,160px)/.9 var(--f-display);letter-spacing:-.02em}
+.through .big span{color:var(--water-2)}
+.through p{margin-top:20px;font-size:clamp(17px,2vw,21px);color:var(--on-deep-muted)}
+.through .down{margin-top:26px;display:inline-block;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-2)}
+#wall{inset:0;width:100%;height:100%;
+  -webkit-mask-image:radial-gradient(circle at var(--cx,70%) var(--cy,53%),transparent calc(var(--r,0px) - .5px),#000 var(--r,0px));
+  mask-image:radial-gradient(circle at var(--cx,70%) var(--cy,53%),transparent calc(var(--r,0px) - .5px),#000 var(--r,0px))}
+#core{border-radius:50%;transform-origin:50% 50%;will-change:transform}
+#crown{pointer-events:none;overflow:visible}
+#crown .tube{stroke:var(--steel)}
+#crown .tube-in{stroke:var(--deep)}
+#crown .seg{fill:var(--seg);stroke:var(--steel);stroke-width:.8}
+#crown .glint{fill:var(--steel-2)}
+#fx{inset:0;width:100%;height:100%;pointer-events:none}
+.hero{left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 92px);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,560px) 1fr}
+.hero .copy{pointer-events:auto;display:grid;gap:22px;position:relative}
+.hero .copy::before{content:"";position:absolute;inset:-60px -120px -60px -400px;background:radial-gradient(closest-side,color-mix(in srgb,var(--wall) 85%,transparent),transparent);z-index:-1}
+.hero h1{font-size:clamp(42px,6.4vw,88px)}
+.hero h1 em{font-style:normal;color:var(--water)}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:46ch;color:var(--fg)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hint{bottom:calc(22px + env(safe-area-inset-bottom,0px));left:0;right:0;pointer-events:none}
+.hint .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.phases{display:flex;gap:18px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.phases b{font-weight:500;color:inherit;transition:color .3s}
+.phases b.on{color:var(--fg)}
+.phases b.on::before{content:"● ";color:var(--water)}
+.scrolltip{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);display:flex;align-items:center;gap:8px}
+.scrolltip i{width:1px;height:28px;background:var(--fg);display:block;animation:tip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes tip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.hud{inset:0;pointer-events:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--fg)}
+.dimline{position:absolute;height:14px;border-left:1px solid var(--fg);border-right:1px solid var(--fg)}
+.dimline::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:1px solid var(--fg)}
+.dimline span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:var(--wall);padding:0 6px;font-weight:500;white-space:nowrap}
+.gauge{position:absolute;width:120px;display:grid;gap:6px}
+.gauge .bar{height:4px;background:color-mix(in srgb,var(--fg) 18%,transparent);position:relative;overflow:hidden}
+.gauge .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--water)}
+.gauge .row{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.gauge .k{color:var(--muted)}
+@media (max-width:899px){
+  .hero{top:calc(env(safe-area-inset-top,0px) + 78px)}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .copy{gap:16px}
+  .hero .copy::before{inset:-40px -60px -40px -60px}
+  .phases{display:none}
+  .hero .lead{display:none}
+  .gauge{width:auto;display:flex;flex-wrap:wrap;gap:4px 16px}
+  .gauge .bar{flex-basis:100%;order:-1}
+  .dimline{display:none}
+  .hero .cta .ghost{display:none}
+}
+
+/* ---------- diameter ---------- */
+.dia{background:var(--deep);color:var(--on-deep);padding-block:110px 120px;position:relative;scroll-margin-top:60px}
+.dia .eyebrow{color:var(--water-2)}
+.dia-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.dia-vis{margin:0;position:relative}
+.dia-vis svg{width:100%;height:auto;display:block;max-width:100%}
+.dia-vis figcaption{margin-top:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--on-deep-muted)}
+.dwall{fill:var(--wall)}
+.dhole{fill:var(--deep-2)}
+.dring{fill:none;stroke:var(--steel);stroke-width:5}
+.sock{fill:var(--paper);stroke:var(--wall-2);stroke-width:2}
+.sock-in{fill:none;stroke:var(--wall-2);stroke-width:2}
+.dlabel{font:500 13px var(--f-mono);fill:var(--fg)}
+.dimtxt{font:500 22px var(--f-mono);fill:var(--on-deep)}
+.dimln{stroke:var(--water-2);stroke-width:2}
+.rtxt{font:500 15px var(--f-mono);fill:var(--water-2)}
+.ruler line{stroke:var(--on-deep-muted)}
+.ruler text{font:12px var(--f-mono);fill:var(--on-deep-muted)}
+.dia h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.dia .sub{margin-top:16px;color:var(--on-deep-muted);max-width:48ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font:500 14px/1 var(--f-body);padding:11px 13px;border-radius:3px;border:1px solid color-mix(in srgb,var(--on-deep) 28%,transparent);background:transparent;color:var(--on-deep);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--water-2)}
+.chip[aria-checked="true"]{background:var(--water-2);border-color:var(--water-2);color:var(--deep)}
+.slider{margin-top:28px;display:grid;gap:10px}
+.slider label{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:13px;color:var(--on-deep-muted);letter-spacing:.04em}
+.slider label b{color:var(--on-deep);font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:color-mix(in srgb,currentColor 30%,transparent)}
+input[type=range]::-moz-range-track{height:3px;background:color-mix(in srgb,currentColor 30%,transparent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9.5px;border-radius:50%;background:var(--water-2);border:4px solid var(--deep);box-shadow:0 0 0 1.5px var(--water-2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--water-2);border:4px solid var(--deep);box-shadow:0 0 0 1.5px var(--water-2)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:28px 0 0;background:color-mix(in srgb,var(--on-deep) 16%,transparent);border:1px solid color-mix(in srgb,var(--on-deep) 16%,transparent)}
+.readout div{background:var(--deep);padding:14px 14px 15px;min-width:0}
+.readout dt{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-deep-muted)}
+.readout dd{margin:6px 0 0;font:700 22px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.why{margin-top:18px;padding-left:14px;border-left:2px solid var(--water-2);color:var(--on-deep);max-width:52ch;font-size:16px}
+@media (max-width:899px){.dia-grid{grid-template-columns:1fr}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.dia{padding-block:80px 90px}}
+
+/* ---------- calculator ---------- */
+.calc{padding-block:110px;scroll-margin-top:60px}
+.calc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.calc h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.calc-head p{color:var(--muted);max-width:46ch}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);margin-top:48px;align-items:start}
+.field{display:grid;gap:12px;padding-block:22px;border-top:1px solid var(--line)}
+.field:first-child{border-top:0;padding-top:0}
+.field>.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field>.lbl b{font:700 20px var(--f-display);letter-spacing:0;text-transform:none;color:var(--fg);font-variant-numeric:tabular-nums}
+.mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mat{display:grid;gap:8px;padding:8px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--fg);cursor:pointer;text-align:left;font:500 13.5px/1.2 var(--f-body);transition:border-color .2s,background .2s}
+.mat svg{width:100%;height:auto;aspect-ratio:3/2;display:block;max-width:100%;border-radius:2px}
+.mat span{overflow-wrap:anywhere}
+.mat:hover{border-color:var(--fg)}
+.mat[aria-checked="true"]{border-color:var(--water);background:color-mix(in srgb,var(--water) 10%,transparent);box-shadow:inset 0 0 0 1px var(--water)}
+.calc .chips{margin-top:0}
+.calc .chip{color:var(--fg);border-color:var(--line)}
+.calc .chip:hover{border-color:var(--fg)}
+.calc .chip[aria-checked="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.calc input[type=range]{color:var(--fg)}
+.calc input[type=range]::-webkit-slider-thumb{background:var(--water);border-color:var(--bg);box-shadow:0 0 0 1.5px var(--water)}
+.calc input[type=range]::-moz-range-thumb{background:var(--water);border-color:var(--bg);box-shadow:0 0 0 1.5px var(--water)}
+select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);color:var(--fg);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:12px 12px;width:100%}
+.inline{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.inline select{width:auto;min-width:150px}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--paper)}
+.stepper button{width:44px;height:44px;border:0;background:transparent;color:var(--fg);font:600 20px var(--f-body);cursor:pointer}
+.stepper button:hover{background:var(--bg-2)}
+.stepper output{min-width:44px;text-align:center;font:700 18px var(--f-display);font-variant-numeric:tabular-nums}
+.checks{display:grid;gap:10px}
+.check{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:16px}
+.check input{width:18px;height:18px;accent-color:var(--water)}
+.check small{color:var(--muted);font-family:var(--f-mono);font-size:12.5px}
+.result{position:sticky;top:84px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:24px;display:grid;gap:18px}
+.result .total{font:800 clamp(44px,5vw,64px)/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.result .total small{font-size:.42em;font-weight:700;color:var(--muted);margin-left:6px}
+.xsec{width:100%;height:auto;display:block;max-width:100%;background:var(--bg);border-radius:3px}
+.xsec .dim{stroke:var(--fg);stroke-width:1}
+.xsec text{font:12px var(--f-mono);fill:var(--fg)}
+.xsec .crownbar{stroke:var(--steel);stroke-width:6}
+.xsec .ext{stroke:var(--spark);stroke-width:6;stroke-dasharray:6 4}
+.xsec .chan{fill:var(--deep)}
+.lines{display:grid;gap:8px;font-size:15px}
+.lines div{display:flex;justify-content:space-between;gap:16px}
+.lines span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lines .m{color:var(--muted)}
+.notes{display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.notes p{padding-left:12px;border-left:2px solid var(--spark)}
+.fine{font-size:13px;color:var(--muted)}
+@media (max-width:899px){.calc-head,.calc-grid{grid-template-columns:1fr}.mats{grid-template-columns:repeat(3,minmax(0,1fr))}.result{position:static}.calc{padding-block:80px}}
+
+/* ---------- process ---------- */
+.steps{position:relative;background:var(--bg-2);scroll-margin-top:60px}
+.steps .pin{padding-block:90px}
+.steps-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.steps h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.progress{width:220px;height:3px;background:color-mix(in srgb,var(--fg) 15%,transparent);position:relative}
+.progress i{position:absolute;inset:0 auto 0 0;width:0;background:var(--water)}
+.track{display:grid;gap:20px;margin-top:44px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:26px;display:grid;gap:14px;align-content:start}
+.panel .n{font:500 13px var(--f-mono);letter-spacing:.08em;color:var(--water)}
+.panel h3{font-size:clamp(24px,2.4vw,32px)}
+.panel p{color:var(--muted);max-width:44ch}
+.art{width:100%;height:auto;max-width:100%;display:block;aspect-ratio:200/120}
+.art path,.art circle,.art rect,.art line,.art ellipse{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.art .w{stroke:var(--water)}
+.art .s{stroke:var(--spark)}
+.js-draw .art .d{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.2,1)}
+.js-draw .drawn .art .d{stroke-dashoffset:0}
+.steps.h .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-block:70px 40px}
+.steps.h .track{display:flex;width:max-content;gap:24px;padding-left:max(16px,calc((100vw - 1240px)/2 + 16px));padding-right:10vw;will-change:transform}
+.steps.h .panel{width:min(520px,62vw)}
+
+/* ---------- cores ---------- */
+.cores{padding-block:110px 100px;scroll-margin-top:60px}
+.cores h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.cores .sub{margin-top:14px;color:var(--muted);max-width:56ch}
+.shelf{margin-top:54px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 34px;padding-bottom:26px;border-bottom:2px solid var(--fg)}
+.core{display:grid;gap:12px;justify-items:start;max-width:170px;min-width:0}
+.core svg{display:block;overflow:visible;max-width:100%;height:auto;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.core:hover svg{transform:translateY(-8px) rotate(-2deg)}
+.core .c1{font:700 17px var(--f-display);font-variant-numeric:tabular-nums}
+.core .c2{font-size:13.5px;color:var(--muted);line-height:1.35}
+.rv.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* ---------- compare ---------- */
+.vs{padding-block:20px 110px}
+.vs h2{font-size:clamp(30px,3.6vw,46px);margin-top:14px;max-width:20ch}
+.tbl{margin-top:36px;overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15.5px}
+th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg-2)}
+td:first-child{font-weight:600;width:24%}
+td:nth-child(2){color:var(--muted)}
+td:nth-child(3){color:var(--fg)}
+td:nth-child(3)::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--water);margin-right:9px;vertical-align:2px}
+
+/* ---------- order ---------- */
+.order{background:var(--deep);color:var(--on-deep);padding-block:110px;scroll-margin-top:60px}
+.order .eyebrow{color:var(--water-2)}
+.order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.order h2{font-size:clamp(38px,5vw,66px);margin-top:14px}
+.order .sub{margin-top:18px;color:var(--on-deep-muted);max-width:42ch}
+.phone{margin-top:30px;display:grid;gap:6px}
+.phone .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-deep-muted)}
+.phone .v{font:700 clamp(26px,3vw,36px) var(--f-display);user-select:all}
+form{display:grid;gap:14px}
+form label{display:grid;gap:7px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-deep-muted)}
+.order select,.order input,.order textarea{background:var(--deep-2);border-color:color-mix(in srgb,var(--on-deep) 20%,transparent);color:var(--on-deep);font-family:var(--f-body);text-transform:none;letter-spacing:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.order .btn{background:var(--water-2);border-color:var(--water-2);color:var(--deep);justify-content:center}
+.sent{padding:18px;border:1px solid var(--water-2);border-radius:4px;color:var(--on-deep)}
+.sent b{font-family:var(--f-display);font-size:22px;display:block;margin-bottom:6px}
+@media (max-width:899px){.order-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.order{padding-block:80px}}
+@media (max-width:599px){
+  .dlabel{font-size:24px}.ruler text{font-size:21px}.dimtxt{font-size:36px}.rtxt{font-size:27px}
+  .dia-vis figcaption{font-size:12.5px}
+  .mat{font-size:12.5px;padding:6px}
+  .tbl{border:0;overflow:visible}
+  table,tbody,tr,td{display:block;min-width:0;width:auto}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-bottom:10px;display:grid;gap:6px}
+  td{padding:0;border:0}
+  td:first-child{width:auto;font:700 18px var(--f-display)}
+  td:nth-child(2)::before{content:"Перфоратор: ";color:var(--fg);font-weight:600}
+  td:nth-child(3)::before{content:"Диамантена: ";display:inline;width:auto;height:auto;background:none;border-radius:0;margin:0;color:var(--water);font-weight:600;vertical-align:baseline}
+  td:nth-child(3){font-weight:500}
+  .shelf{gap:22px 20px}
+  .through p{font-size:16px}
+}
+footer{background:var(--deep);color:var(--on-deep-muted);border-top:1px solid color-mix(in srgb,var(--on-deep) 12%,transparent);padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Керн — към началото">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="14" r="5" fill="currentColor"/><line x1="4" y1="24" x2="24" y2="4" stroke="currentColor" stroke-width="2.2"/></svg>
+      КЕРН
+    </a>
+    <nav class="nav" aria-label="Раздели">
+      <a href="#diameter">Диаметър</a><a href="#calc">Калкулатор</a><a href="#process">Как работим</a><a href="#cores">Ядки</a>
+    </nav>
+    <a class="btn" href="#order">Повикайте майстор</a>
+  </div>
+</header>
+
+<main>
+  <section class="drill" id="top" aria-label="Диамантено пробиване">
+    <div class="stage">
+      <div class="through" aria-hidden="true">
+        <div class="in">
+          <div class="big">През<span>.</span></div>
+          <p>Стоманобетон 250 мм, коронка Ø162. Пет минути, нито една пукнатина, никакъв прах по пода.</p>
+          <span class="down">Изберете своя диаметър ↓</span>
+        </div>
+      </div>
+      <canvas id="wall" aria-hidden="true"></canvas>
+      <canvas id="core" aria-hidden="true"></canvas>
+      <svg id="crown" aria-hidden="true"></svg>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <div class="hud" aria-hidden="true">
+        <div class="dimline" id="dimline"><span>Ø 162 мм</span></div>
+        <div class="gauge" id="gauge">
+          <div class="row"><span class="k">коронка</span><span>Ø162</span></div>
+          <div class="row"><span class="k">дълбочина</span><span id="gDepth">0 мм</span></div>
+          <div class="bar"><i id="gBar"></i></div>
+          <div class="row"><span class="k">обороти</span><span id="gRpm">0</span></div>
+          <div class="row"><span class="k">вода</span><span id="gWater">подаване</span></div>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="wrap">
+          <div class="copy">
+            <p class="eyebrow">Диамантено пробиване · Пловдив</p>
+            <h1>Кръгли отвори в&nbsp;бетон. <em>Ø12–500&nbsp;мм.</em></h1>
+            <p class="lead">Пробиваме отвори за вентилация, канализация, климатици и контакти. Коронката с диамантени сегменти реже с вода, затова стената не се напуква, а прахът не се разнася из жилището.</p>
+            <div class="cta">
+              <a class="btn" href="#calc"><span class="o" aria-hidden="true"></span>Изчислете цената</a>
+              <a class="btn ghost" href="#order">Повикайте майстор</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hint">
+        <div class="wrap">
+          <div class="phases" aria-hidden="true"><b id="ph1" class="on">Пробиване</b><b id="ph2">Ядка</b><b id="ph3">През стената</b></div>
+          <div class="scrolltip" id="scrolltip"><i></i>Скролирайте, за да пробиете</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dia" id="diameter">
+    <div class="wrap dia-grid">
+      <figure class="dia-vis">
+        <svg viewBox="0 0 600 600" id="diaSvg" role="img" aria-label="Отвор в стената в мащаб до обикновен контакт">
+          <defs><pattern id="aggD" width="90" height="90" patternUnits="userSpaceOnUse"></pattern>
+            <radialGradient id="holeG" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--deep)"/><stop offset="1" style="stop-color:var(--deep-2)"/></radialGradient></defs>
+          <rect width="600" height="560" class="dwall"/>
+          <rect width="600" height="560" fill="url(#aggD)"/>
+          <g transform="translate(24 24)">
+            <rect width="80" height="80" rx="9" class="sock"/>
+            <circle cx="40" cy="40" r="26" class="sock-in"/>
+            <circle cx="31" cy="40" r="3.4" style="fill:var(--wall-2)"/><circle cx="49" cy="40" r="3.4" style="fill:var(--wall-2)"/>
+          </g>
+          <text x="24" y="124" class="dlabel">контакт 80×80</text>
+          <circle id="dHole" cx="300" cy="290" r="66" fill="url(#holeG)"/>
+          <circle id="dRing" cx="300" cy="290" r="66" class="dring"/>
+          <line id="dDim" class="dimln" x1="234" y1="290" x2="366" y2="290"/>
+          <line id="dDimA" class="dimln" x1="234" y1="282" x2="234" y2="298"/>
+          <line id="dDimB" class="dimln" x1="366" y1="282" x2="366" y2="298"/>
+          <text id="dDimT" class="dimtxt" x="300" y="280" text-anchor="middle">Ø132</text>
+          <text id="dRT" class="rtxt" x="300" y="314" text-anchor="middle">R 66</text>
+          <g class="ruler" id="ruler" transform="translate(0 560)"></g>
+        </svg>
+        <figcaption>Мащаб едно към едно с контакта. Деление на линийката 10 мм.</figcaption>
+      </figure>
+      <div class="dia-ui">
+        <p class="eyebrow">Ø · диаметър на коронката</p>
+        <h2>Какво прекарваме през стената?</h2>
+        <p class="sub">Изберете предназначение и ще подберем коронка с резерв за гилза и монтажна пяна. Или задайте свой размер с плъзгача.</p>
+        <div class="chips" role="radiogroup" aria-label="Предназначение на отвора" id="purpose"></div>
+        <div class="slider">
+          <label for="dia"><span>Диаметър на коронката</span><b id="diaVal">Ø132 мм</b></label>
+          <input type="range" id="dia" min="0" max="34" step="1" value="20">
+        </div>
+        <dl class="readout">
+          <div><dt>Коронка</dt><dd id="rCrown">Ø132×400</dd></div>
+          <div><dt>Радиус</dt><dd id="rRad">66 мм</dd></div>
+          <div><dt>Сегменти</dt><dd id="rSeg">11 бр.</dd></div>
+          <div><dt>Обороти</dt><dd id="rRpm">720/мин</dd></div>
+          <div><dt>В бетон</dt><dd id="rSpeed">5,5 см/мин</dd></div>
+          <div><dt>Цена, бетон</dt><dd id="rPrice">1,75 €/см</dd></div>
+        </dl>
+        <p class="why" id="why"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <div class="calc-head">
+        <div><p class="eyebrow">Калкулатор</p><h2>Колко ще струва вашият отвор</h2></div>
+        <p>Цената зависи от диаметъра, дебелината на стената и материала. Смятаме на сантиметър дълбочина, без скрити доплащания за вода или почистване.</p>
+      </div>
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <div class="lbl"><span>Материал на стената</span><b id="matName">Бетон</b></div>
+            <div class="mats" role="radiogroup" aria-label="Материал на стената" id="mats"></div>
+          </div>
+          <div class="field">
+            <div class="lbl"><span>Дебелина на стената</span><b id="wallVal">25 см</b></div>
+            <div class="chips" role="radiogroup" aria-label="Типична дебелина" id="wallPresets"></div>
+            <input type="range" id="wall-cm" min="5" max="150" step="1" value="25" aria-label="Дебелина на стената, см">
+          </div>
+          <div class="field">
+            <div class="lbl"><span>Диаметър и брой</span><b id="calcD">Ø132 · R66</b></div>
+            <div class="inline">
+              <select id="calcDia" aria-label="Диаметър на коронката"></select>
+              <div class="stepper" role="group" aria-label="Брой отвори">
+                <button type="button" id="qMinus" aria-label="По-малко отвори">−</button><output id="qty">1</output><button type="button" id="qPlus" aria-label="Повече отвори">+</button>
+              </div>
+              <a href="#diameter" class="fine">подбор по предназначение ↑</a>
+            </div>
+          </div>
+          <div class="field">
+            <div class="lbl"><span>Условия</span></div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="high"> Височина над 3 м, нужно е скеле <small>+20%</small></label>
+              <label class="check"><input type="checkbox" id="urgent"> Спешно, посещение днес <small>+25%</small></label>
+            </div>
+          </div>
+        </div>
+        <aside class="result" aria-live="polite">
+          <div>
+            <p class="eyebrow">Ориентировъчно</p>
+            <div class="total" id="total">44<small>€</small></div>
+          </div>
+          <svg class="xsec" id="xsec" viewBox="0 0 360 230" role="img" aria-label="Разрез на стената с отвора"></svg>
+          <div class="lines" id="lines"></div>
+          <div class="notes" id="notes"></div>
+          <p class="fine">Точната цена майсторът потвърждава след оглед. Минималната поръчка е 40 €, в нея вече е включено посещението в Пловдив.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="process">
+    <div class="pin">
+      <div class="wrap steps-head">
+        <div><p class="eyebrow">Как работим</p><h2>Пет стъпки от маркирането до чистия под</h2></div>
+        <div class="progress" aria-hidden="true"><i id="stepBar"></i></div>
+      </div>
+      <div class="track" id="track">
+        <article class="panel">
+          <span class="n">01 · маркиране</span><h3>Пренасяме осите от проекта</h3>
+          <p>С лазер отбелязваме центъра на отвора. С металотърсач проверяваме къде минават арматурата и кабелите.</p>
+          <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect class="d" x="20" y="10" width="160" height="100"/><line class="d w" x1="100" y1="14" x2="100" y2="106"/><line class="d w" x1="24" y1="60" x2="176" y2="60"/><circle class="d s" cx="100" cy="60" r="26"/><path class="d" d="M150 96 l14 -8 l0 16 z"/></svg>
+        </article>
+        <article class="panel">
+          <span class="n">02 · стойка</span><h3>Монтираме стойката</h3>
+          <p>Закрепваме я с анкер или вакуумна основа. Коронката влиза точно под зададения ъгъл и не бие.</p>
+          <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect class="d" x="40" y="96" width="90" height="12"/><line class="d" x1="60" y1="96" x2="60" y2="12"/><rect class="d" x="66" y="34" width="40" height="30" rx="3"/><rect class="d s" x="106" y="40" width="58" height="18"/><line class="d" x1="176" y1="6" x2="176" y2="114"/></svg>
+        </article>
+        <article class="panel">
+          <span class="n">03 · пробиване</span><h3>Режем с вода</h3>
+          <p>Водата охлажда сегментите и превръща праха в шлам. Шлама веднага събираме с водна прахосмукачка.</p>
+          <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect class="d" x="120" y="8" width="44" height="104"/><rect class="d s" x="58" y="42" width="92" height="36"/><path class="d w" d="M60 86 q4 10 0 16 M76 88 q4 10 0 16 M92 86 q4 10 0 16"/><line class="d" x1="20" y1="60" x2="58" y2="60"/></svg>
+        </article>
+        <article class="panel">
+          <span class="n">04 · ядка</span><h3>Изваждаме ядката цяла</h3>
+          <p>Бетонният цилиндър излиза на едно парче. Стените на отвора са равни, ръбовете гладки, без пукнатини наоколо.</p>
+          <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><ellipse class="d" cx="70" cy="60" rx="12" ry="34"/><path class="d" d="M70 26 L150 26 M70 94 L150 94"/><ellipse class="d s" cx="150" cy="60" rx="12" ry="34"/><circle class="d w" cx="110" cy="50" r="3"/><circle class="d" cx="96" cy="72" r="2"/><circle class="d" cx="128" cy="78" r="2.5"/></svg>
+        </article>
+        <article class="panel">
+          <span class="n">05 · почистване</span><h3>Оставяме само отвора</h3>
+          <p>Изнасяме ядките и шлама, избърсваме пода. Ако е нужно, веднага поставяме гилза за тръбата.</p>
+          <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><path class="d" d="M60 40 L70 108 L130 108 L140 40 Z"/><path class="d w" d="M66 58 q17 -8 34 0 t34 0"/><line class="d" x1="54" y1="40" x2="146" y2="40"/><path class="d s" d="M86 40 q14 -30 28 0"/></svg>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cores" id="cores">
+    <div class="wrap">
+      <p class="eyebrow">Ядки · от последните обекти</p>
+      <h2>Какво изваждаме от стените</h2>
+      <p class="sub">Всички ядки тук са нарисувани в един мащаб: вижда се колко различни отвори правим за седмица.</p>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </section>
+
+  <section class="vs">
+    <div class="wrap">
+      <p class="eyebrow">Защо не перфоратор</p>
+      <h2>Ударно пробиване срещу диамантено</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Перфоратор с коронка</th><th scope="col">Диамантена коронка</th></tr></thead>
+          <tbody>
+            <tr><td>Пукнатини</td><td>От ударите, особено в стара тухла</td><td>Няма: коронката реже без удари</td></tr>
+            <tr><td>Прах</td><td>Облак из цялото помещение</td><td>Водата свързва праха в шлам</td></tr>
+            <tr><td>Арматура</td><td>Спира работата, трябва да се заобикаля</td><td>Режем я заедно с бетона</td></tr>
+            <tr><td>Точност</td><td>±5–10 мм, разкъсани ръбове</td><td>±1 мм, гладки стени</td></tr>
+            <tr><td>Диаметър</td><td>До 120 мм</td><td>От 12 до 500 мм</td></tr>
+            <tr><td>Дълбочина</td><td>До 40–50 см</td><td>До 2 м с удължители</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap order-grid">
+      <div>
+        <p class="eyebrow">Заявка</p>
+        <h2>Идваме с коронка в нужния диаметър</h2>
+        <p class="sub">Оставете телефон и майсторът ще ви се обади до 15 минути, за да уточни стената и часа.</p>
+        <div class="phone"><span class="k">Телефон (демо)</span><span class="v">+359 32 000 000</span></div>
+      </div>
+      <div>
+        <form id="orderForm" novalidate>
+          <div class="two">
+            <label for="oName">Име<input type="text" id="oName" autocomplete="name" placeholder="Как да се обръщаме към вас"></label>
+            <label for="oPhone">Телефон<input type="tel" id="oPhone" autocomplete="tel" placeholder="+359 __ ___ ____"></label>
+          </div>
+          <div class="two">
+            <label for="oArea">Квартал
+              <select id="oArea"><option>Централен</option><option>Тракия</option><option>Кършияка</option><option>Смирненски</option><option>Каменица</option><option>Южен</option></select>
+            </label>
+            <label for="oDia">Диаметър<input type="text" id="oDia" value="Ø132 мм, бетон 25 см, 1 бр."></label>
+          </div>
+          <label for="oNote">Коментар<textarea id="oNote" rows="3" placeholder="Например: аспирация в кухнята, носеща стена"></textarea></label>
+          <button class="btn" type="submit">Изпратете заявка</button>
+          <div class="sent" id="sent" hidden><b>Заявката е приета</b>Това е демо страница: заявката не се изпраща никъде. На истинския сайт тук ще работи Telegram бот или CRM.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>КЕРН · диамантено пробиване на бетон, тухла и камък</span><span>Демо концепция на сайт. Фирмата, цените и телефонът са измислени.</span></div></footer>
+
+<script>
+(() => {
+document.documentElement.lang = 'bg';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const inv = (a, b, v) => clamp((v - a) / (b - a), 0, 1);
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const fmt = n => Math.round(n).toLocaleString('bg-BG');
+const fmt2 = n => n.toLocaleString('bg-BG', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const fmt1 = n => n.toLocaleString('bg-BG', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function hex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ================= бетон ================= */
+function concrete(ctx, w, h, seed) {
+  const R = rng(seed), base = hex(cssv('--wall')), dk = hex(cssv('--wall-2')), wh = [255, 255, 255];
+  ctx.fillStyle = rgba(base, 1); ctx.fillRect(0, 0, w, h);
+  for (let i = 0; i < w * h / 14000; i++) {
+    const x = R() * w, y = R() * h, r = 40 + R() * 180, g = ctx.createRadialGradient(x, y, 0, x, y, r), c = R() < .55 ? dk : wh;
+    g.addColorStop(0, rgba(c, .06 + R() * .06)); g.addColorStop(1, rgba(c, 0)); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  const step = Math.max(160, Math.round(h / 3.1));            // сліди опалубки і стяжки
+  for (let y = step * .66; y < h; y += step) {
+    ctx.strokeStyle = rgba(dk, .6); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y + 2); ctx.stroke();
+    ctx.strokeStyle = rgba(wh, .18); ctx.beginPath(); ctx.moveTo(0, y + 1.5); ctx.lineTo(w, y + 3.5); ctx.stroke();
+    for (let x = step * .45; x < w; x += step * 1.05) {
+      ctx.fillStyle = rgba(dk, .9); ctx.beginPath(); ctx.arc(x, y - step * .5, 3.4, 0, 7); ctx.fill();
+      ctx.fillStyle = rgba(wh, .22); ctx.beginPath(); ctx.arc(x + 1.2, y - step * .5 + 1.2, 3.4, 0, 7); ctx.fill();
+    }
+  }
+  for (let i = 0; i < w * h / 800; i++) {
+    const x = R() * w, y = R() * h, r = .6 + Math.pow(R(), 3) * 5, c = R() < .5 ? dk : wh;
+    ctx.fillStyle = rgba(c, .12 + R() * .24); ctx.beginPath(); ctx.ellipse(x, y, r, r * (.55 + R() * .5), R() * 3, 0, 7); ctx.fill();
+  }
+  for (let i = 0; i < w * h / 2000; i++) {
+    const x = R() * w, y = R() * h; ctx.fillStyle = `rgba(0,0,0,${.22 + R() * .3})`; ctx.beginPath(); ctx.arc(x, y, .4 + R() * 1.4, 0, 7); ctx.fill();
+  }
+  const id = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (R() - .5) * 16; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(id, 0, 0);
+}
+
+/* ================= HERO: свердління скролом ================= */
+const drill = $('#drill') || $('.drill'), stage = $('.stage'), wall = $('#wall'), core = $('#core'), crown = $('#crown'), fx = $('#fx');
+const through = $('.through'), thIn = $('.through .in'), hero = $('.hero'), hud = $('.hud'), dimline = $('#dimline'), gauge = $('#gauge');
+const gDepth = $('#gDepth'), gBar = $('#gBar'), gRpm = $('#gRpm'), gWater = $('#gWater'), tip = $('#scrolltip');
+const ph = [$('#ph1'), $('#ph2'), $('#ph3')];
+let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R = 0, K = 0, wctx, cctx, fctx, crot = null;
+let prog = 0, vel = 0, lastY = scrollY, spin = 60, ang = 0, acc = 0, last = 0, running = false;
+const P = [];
+
+function buildCrown() {
+  const k = K / R * 100, n = 16; let segs = '', glints = '';
+  for (let i = 0; i < n; i++) {
+    const a = i * 360 / n;
+    segs += `<rect class="seg" x="-8.5" y="${(-100 - 3).toFixed(1)}" width="17" height="${(k + 6).toFixed(1)}" rx="1.4" transform="rotate(${a})"/>`;
+    glints += `<circle class="glint" cx="${(-4 + (i % 3) * 4)}" cy="${(-100 + 1 + (i % 2) * 2).toFixed(1)}" r=".9" transform="rotate(${a})"/>`;
+  }
+  crown.setAttribute('viewBox', '-120 -120 240 240');
+  crown.innerHTML = `<g id="crot"><circle class="tube" r="${(100 - k / 2).toFixed(2)}" fill="none" stroke-width="${k.toFixed(2)}"/>${segs}${glints}<circle class="tube-in" r="${(100 - k).toFixed(2)}" fill="none" stroke-width="1.4"/></g>`;
+  crot = $('#crot');
+  const s = 2.4 * R; Object.assign(crown.style, { width: s + 'px', height: s + 'px', left: CX - s / 2 + 'px', top: CY - s / 2 + 'px' });
+}
+
+function layout() {
+  W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(2, devicePixelRatio || 1);
+  const desk = W >= 900;
+  R = desk ? Math.min(W, H) * .2 : Math.min(W * .22, H * .11, 150);
+  CX = desk ? W * .72 : W * .5; CY = desk ? H * .54 : H * .7;
+  K = Math.max(5, R * .06);
+  wall.width = Math.round(W * DPR); wall.height = Math.round(H * DPR);
+  wctx = wall.getContext('2d'); wctx.setTransform(DPR, 0, 0, DPR, 0, 0); concrete(wctx, W, H, 11);
+  wall.style.setProperty('--cx', CX + 'px'); wall.style.setProperty('--cy', CY + 'px');
+  through.style.setProperty('--tx', CX + 'px'); through.style.setProperty('--ty', CY + 'px');
+  const s = Math.ceil(2 * R * DPR); core.width = s; core.height = s;
+  Object.assign(core.style, { width: 2 * R + 'px', height: 2 * R + 'px', left: CX - R + 'px', top: CY - R + 'px' });
+  cctx = core.getContext('2d'); cctx.clearRect(0, 0, s, s); cctx.save(); cctx.beginPath(); cctx.arc(s / 2, s / 2, s / 2, 0, 7); cctx.clip();
+  cctx.drawImage(wall, (CX - R) * DPR, (CY - R) * DPR, 2 * R * DPR, 2 * R * DPR, 0, 0, s, s);
+  const g = cctx.createRadialGradient(s / 2, s / 2, s * .3, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
+  cctx.fillStyle = g; cctx.fillRect(0, 0, s, s); cctx.restore();
+  fx.width = Math.round(W * DPR); fx.height = Math.round(H * DPR); fctx = fx.getContext('2d'); fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  buildCrown();
+  Object.assign(dimline.style, { width: 2 * R + 'px', left: CX - R + 'px', top: CY - R * 1.2 - 26 + 'px' });
+  if (desk) Object.assign(gauge.style, { left: CX + R * 1.25 + 14 + 'px', top: CY - 40 + 'px', width: '' });
+  else Object.assign(gauge.style, { left: '16px', top: CY + R * 1.08 + 18 + 'px', width: W - 32 + 'px' });
+  P.length = 0;
+  update();
+}
+
+function progressOf(el) { const r = el.getBoundingClientRect(), total = el.offsetHeight - innerHeight; return total > 0 ? clamp(-r.top / total, 0, 1) : 0; }
+
+function update() {
+  const p = prog = progressOf(drill);
+  const dP = inv(.02, .28, p), kg = K * inv(0, .04, p), pull = inv(.28, .38, p), ext = inv(.38, .58, p), open = ease(inv(.58, .9, p));
+  const Rmax = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 30;
+  wall.style.setProperty('--r', (p < .005 ? 0 : lerp(R, Rmax, open)) + 'px');
+  const e = ease(ext), sc = (R - kg) / R * (1 + .28 * e);
+  core.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(e * 14).toFixed(1)}deg)`;
+  core.style.boxShadow = `0 ${(30 * e).toFixed(0)}px ${(60 * e).toFixed(0)}px rgba(0,0,0,${(.45 * e).toFixed(2)})`;
+  core.style.opacity = (1 - inv(.85, 1, ext)).toFixed(3);
+  crown.style.opacity = (1 - pull).toFixed(3);
+  crown.style.transform = `scale(${(1 - .07 * dP + .45 * ease(pull)).toFixed(3)})`;
+  thIn.style.opacity = inv(.55, .82, p).toFixed(3);
+  thIn.style.transform = `scale(${lerp(.86, 1, open).toFixed(3)})`;
+  hero.style.opacity = (1 - inv(.2, .36, p)).toFixed(3);
+  hero.style.transform = `translateY(${(-50 * inv(.2, .36, p)).toFixed(1)}px)`;
+  hud.style.opacity = (1 - inv(.42, .58, p)).toFixed(3);
+  $('.hint').style.opacity = (1 - inv(.7, .86, p)).toFixed(3);
+  tip.style.visibility = p > .02 ? 'hidden' : 'visible';
+  const depth = Math.round(dP * 250);
+  gDepth.textContent = depth + ' мм';
+  gBar.style.width = (dP * 100).toFixed(1) + '%';
+  gRpm.textContent = p > .01 && p < .28 ? '590/мин' : '0';
+  gWater.textContent = p < .28 ? 'подаване' : 'стоп';
+  const phase = p < .28 ? 0 : p < .58 ? 1 : 2;
+  ph.forEach((b, i) => b.classList.toggle('on', i === phase));
+}
+
+function emit() {
+  const a = Math.random() * Math.PI * 2, r = R + K * .3, x = CX + Math.cos(a) * r, y = CY + Math.sin(a) * r;
+  const sp = .8 + Math.random() * 2.4, t = clamp(spin / 900, 0, 1) * 2.2, water = Math.random() < .62;
+  P.push({ x, y, vx: Math.cos(a) * sp - Math.sin(a) * t, vy: Math.sin(a) * sp + Math.cos(a) * t - .6, l: 1, d: .012 + Math.random() * .02, s: water ? 1 + Math.random() * 2 : .7 + Math.random() * 1.5, w: water });
+  if (P.length > 700) P.shift();
+}
+
+function frame(t) {
+  const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+  const drilling = prog > .02 && prog < .28;
+  const target = prog < .28 ? 70 + (drilling ? 420 : 0) + 900 * clamp(vel / 40, 0, 1) : 0;
+  spin = lerp(spin, target, .06); ang = (ang + spin * dt) % 360;
+  if (crot) crot.setAttribute('transform', `rotate(${ang.toFixed(2)})`);
+  fctx.clearRect(0, 0, W, H);
+  if (!reduce) {
+    acc += prog < .28 ? .25 + (drilling ? 1.6 : 0) + 7 * clamp(vel / 40, 0, 1) : 0;
+    while (acc >= 1) { emit(); acc--; }
+    const cw = hex(cssv('--water')), cs = hex(cssv('--wall-2'));
+    for (let i = P.length - 1; i >= 0; i--) {
+      const q = P[i]; q.vy += .07; q.vx *= .99; q.x += q.vx; q.y += q.vy; q.l -= q.d;
+      if (q.l <= 0 || q.y > H + 20) { P.splice(i, 1); continue; }
+      fctx.fillStyle = rgba(q.w ? cw : cs, (q.w ? .75 : .9) * q.l);
+      fctx.beginPath(); fctx.arc(q.x, q.y, q.s, 0, 7); fctx.fill();
+    }
+  }
+  vel *= .9;
+  if (running) requestAnimationFrame(frame);
+}
+
+new IntersectionObserver(es => { es.forEach(e => { const was = running; running = e.isIntersecting; if (running && !was) { last = 0; requestAnimationFrame(frame); } }); }).observe(drill);
+
+/* ================= діаметр ================= */
+const CROWNS = [12, 14, 16, 18, 20, 22, 25, 28, 32, 35, 42, 52, 62, 68, 72, 82, 92, 102, 112, 122, 132, 142, 152, 162, 182, 202, 225, 250, 275, 300, 325, 350, 400, 450, 500];
+const GAP = 20;
+const fit = pipe => CROWNS.find(c => c >= pipe + GAP) || 500;
+const PURPOSES = [
+  { id: 'socket', label: 'Контакт', d: 68, why: () => 'Стандартна конзола за контакт Ø68 мм, коронката е точно в размер. Дълбочината обикновено е 45–60 мм.' },
+  { id: 'ac', label: 'Климатик', d: 62, why: () => 'Двете медни тръби с изолация, дренажът и кабелът минават през отвор Ø62 мм. Пробиваме с наклон 3–5° навън, за да не тече конденз в стаята.' },
+  { id: 'water', label: 'Водопровод Ø32', pipe: 32 },
+  { id: 'sewer', label: 'Канализация Ø110', pipe: 110 },
+  { id: 'v125', label: 'Вентилация Ø125', pipe: 125 },
+  { id: 'v160', label: 'Вентилация Ø160', pipe: 160 },
+  { id: 'flue', label: 'Комин Ø200', pipe: 200 },
+  { id: 'custom', label: 'Собствен размер' }
+];
+PURPOSES.forEach(p => { if (p.pipe) { p.d = fit(p.pipe); p.why = () => `Тръба Ø${p.pipe} мм плюс ${GAP} мм за гилза и монтажна пяна, затова коронка Ø${p.d}. Без луфт тръбата не може да се прекара и изолира.`; } });
+
+const MATS = [
+  { id: 'aerated', name: 'Газобетон', k: .55, hard: .45 },
+  { id: 'brick', name: 'Тухла', k: .8, hard: .7 },
+  { id: 'concrete', name: 'Бетон', k: 1, hard: 1 },
+  { id: 'rc', name: 'Стоманобетон', k: 1.35, hard: 1.5 },
+  { id: 'stone', name: 'Камък', k: 1.25, hard: 1.35 }
+];
+const WALLS = [[10, 'Преграда 10'], [20, 'Плоча 20'], [25, 'Тухла 25'], [38, 'Тухла 38'], [51, 'Тухла 51'], [60, 'Основи 60']];
+const S = { d: 132, purpose: 'sewer', mat: 'concrete', wall: 25, qty: 1, high: false, urgent: false };
+
+const pcm = d => .3 + .011 * d;                                 // € за см дълбочина в бетон
+const segs = d => d < 42 ? null : Math.max(4, Math.round(Math.PI * d / 38));
+const rpm = d => Math.min(3000, Math.round(5 * 60000 / (Math.PI * d) / 10) * 10);
+const vcon = d => clamp(7 - d / 90, 1.2, 7);                    // см/хв у бетоні
+
+// агрегат для SVG-стіни
+(function () {
+  const pat = $('#aggD'), R2 = rng(5); let s = '';
+  for (let i = 0; i < 60; i++) { const r = .8 + Math.pow(R2(), 3) * 5; s += `<ellipse cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * (.6 + R2() * .4)).toFixed(1)}" style="fill:var(--wall-2)" opacity="${(.35 + R2() * .4).toFixed(2)}"/>`; }
+  for (let i = 0; i < 26; i++) s += `<circle cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" r="${(.5 + R2()).toFixed(1)}" style="fill:var(--deep)" opacity=".35"/>`;
+  pat.innerHTML = s;
+  let ru = '';
+  for (let x = 0; x <= 600; x += 10) {
+    const big = x % 100 === 0, mid = x % 50 === 0;
+    ru += `<line x1="${x}" y1="0" x2="${x}" y2="${big ? 16 : mid ? 11 : 6}"/>`;
+    if (big && x < 600) ru += `<text x="${x + 3}" y="32">${x}</text>`;
+  }
+  ru += '<text x="560" y="32">мм</text>';
+  $('#ruler').innerHTML = ru;
+})();
+
+const chipsBox = $('#purpose');
+PURPOSES.forEach(p => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'radio'); b.dataset.id = p.id; b.textContent = p.label;
+  b.addEventListener('click', () => { S.purpose = p.id; if (p.d) setD(p.d); else renderDia(); });
+  chipsBox.appendChild(b);
+});
+const diaRange = $('#dia');
+diaRange.addEventListener('input', () => { S.purpose = 'custom'; setD(CROWNS[+diaRange.value]); });
+
+const calcDia = $('#calcDia');
+CROWNS.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = `Ø${c} мм`; calcDia.appendChild(o); });
+calcDia.addEventListener('change', () => { S.purpose = (PURPOSES.find(p => p.d === +calcDia.value) || { id: 'custom' }).id; setD(+calcDia.value); });
+
+function setD(d) { S.d = d; renderDia(); renderCalc(); }
+
+function renderDia() {
+  const d = S.d, r = d / 2;
+  $$('.chip', chipsBox).forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === S.purpose)));
+  diaRange.value = CROWNS.indexOf(d);
+  $('#diaVal').textContent = `Ø${d} мм`;
+  $('#dHole').setAttribute('r', r); $('#dRing').setAttribute('r', r);
+  const x1 = 300 - r, x2 = 300 + r;
+  $('#dDim').setAttribute('x1', x1); $('#dDim').setAttribute('x2', x2);
+  [['#dDimA', x1], ['#dDimB', x2]].forEach(([id, x]) => { $(id).setAttribute('x1', x); $(id).setAttribute('x2', x); });
+  const small = d < 90;
+  $('#dDimT').setAttribute('y', small ? 290 - r - 14 : 280); $('#dDimT').textContent = `Ø${d}`;
+  $('#dDimT').style.fill = small ? 'var(--fg)' : '';
+  $('#dRT').setAttribute('y', small ? 290 + r + 26 : 314); $('#dRT').textContent = `R ${fmt1(r).replace(',0', '')}`;
+  $('#dRT').style.fill = small ? 'var(--fg)' : '';
+  $('#rCrown').textContent = `Ø${d}×400`;
+  $('#rRad').textContent = `${fmt1(r).replace(',0', '')} мм`;
+  const n = segs(d); $('#rSeg').textContent = n ? `${n} бр.` : 'плътна';
+  $('#rRpm').textContent = `${fmt(rpm(d))}/мин`;
+  $('#rSpeed').textContent = `${fmt1(vcon(d))} см/мин`;
+  $('#rPrice').textContent = `${fmt2(pcm(d))} €/см`;
+  const p = PURPOSES.find(x => x.id === S.purpose);
+  $('#why').textContent = p && p.why ? p.why() : `Ø${d} мм: коронка ${n ? 'с ' + n + ' диамантени сегмента' : 'с плътен диамантен ръб'}, работна дължина 400 мм. За по-дебели стени слагаме удължител.`;
+}
+
+/* ================= калькулятор ================= */
+function hatch(id) {
+  const w = 60, h = 40;
+  if (id === 'aerated') { let s = ''; const R2 = rng(3); for (let i = 0; i < 22; i++) s += `<circle cx="${(R2() * w).toFixed(1)}" cy="${(R2() * h).toFixed(1)}" r="${(1 + R2() * 2.4).toFixed(1)}" style="fill:none;stroke:var(--wall-2)" stroke-width="1"/>`; return `<rect width="${w}" height="${h}" style="fill:var(--paper)"/>${s}`; }
+  if (id === 'brick') { let s = `<rect width="${w}" height="${h}" style="fill:var(--spark)" opacity=".55"/>`; for (let y = 0; y < h; y += 10) { s += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" style="stroke:var(--paper)" stroke-width="1.6"/>`; for (let x = (y / 10) % 2 ? 0 : 12; x < w; x += 24) s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 10}" style="stroke:var(--paper)" stroke-width="1.6"/>`; } return s; }
+  if (id === 'stone') return `<rect width="${w}" height="${h}" style="fill:var(--wall-2)"/><path d="M0 14 L18 10 L26 0 M18 10 L22 26 L0 30 M22 26 L40 22 L46 0 M40 22 L44 40 M40 22 L60 18 M22 26 L28 40" style="fill:none;stroke:var(--paper)" stroke-width="1.4"/>`;
+  let s = `<rect width="${w}" height="${h}" style="fill:var(--wall)"/>`; const R2 = rng(id === 'rc' ? 9 : 4);
+  for (let i = 0; i < 26; i++) { const r = .6 + Math.pow(R2(), 2) * 2.4; s += `<circle cx="${(R2() * w).toFixed(1)}" cy="${(R2() * h).toFixed(1)}" r="${r.toFixed(1)}" style="fill:var(--wall-2)"/>`; }
+  if (id === 'rc') s += `<circle cx="15" cy="12" r="3.2" style="fill:var(--steel);stroke:var(--fg)" stroke-width=".6"/><circle cx="45" cy="12" r="3.2" style="fill:var(--steel);stroke:var(--fg)" stroke-width=".6"/><circle cx="15" cy="30" r="3.2" style="fill:var(--steel);stroke:var(--fg)" stroke-width=".6"/><circle cx="45" cy="30" r="3.2" style="fill:var(--steel);stroke:var(--fg)" stroke-width=".6"/>`;
+  return s;
+}
+const matsBox = $('#mats');
+MATS.forEach(m => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mat'; b.setAttribute('role', 'radio'); b.dataset.id = m.id;
+  b.innerHTML = `<svg viewBox="0 0 60 40" aria-hidden="true">${hatch(m.id)}</svg><span>${m.name}</span>`;
+  b.addEventListener('click', () => { S.mat = m.id; renderCalc(); });
+  matsBox.appendChild(b);
+});
+const wallBox = $('#wallPresets'), wallRange = $('#wall-cm');
+WALLS.forEach(([v, l]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'radio'); b.dataset.v = v; b.textContent = l + ' см';
+  b.addEventListener('click', () => { S.wall = v; renderCalc(); });
+  wallBox.appendChild(b);
+});
+wallRange.addEventListener('input', () => { S.wall = +wallRange.value; renderCalc(); });
+$('#qMinus').addEventListener('click', () => { S.qty = Math.max(1, S.qty - 1); renderCalc(); });
+$('#qPlus').addEventListener('click', () => { S.qty = Math.min(40, S.qty + 1); renderCalc(); });
+$('#high').addEventListener('change', e => { S.high = e.target.checked; renderCalc(); });
+$('#urgent').addEventListener('change', e => { S.urgent = e.target.checked; renderCalc(); });
+
+let shown = 0, tween = 0;
+function countTo(v) {
+  cancelAnimationFrame(tween);
+  if (reduce) { shown = v; $('#total').innerHTML = `${fmt(v)}<small>€</small>`; return; }
+  const from = shown, t0 = performance.now();
+  const step = t => { const k = ease(clamp((t - t0) / 450, 0, 1)); shown = lerp(from, v, k); $('#total').innerHTML = `${fmt(shown)}<small>€</small>`; if (k < 1) tween = requestAnimationFrame(step); };
+  tween = requestAnimationFrame(step);
+}
+
+function drawXsec(m) {
+  const sv = $('#xsec'), wall = S.wall, dcm = S.d / 10;
+  const s = Math.min(250 / Math.max(wall + 8, 48), 150 / dcm);
+  const tw = wall * s, x0 = (360 - tw) / 2, yc = 116, ch = Math.max(3, dcm * s);
+  const cl = 40 * s, extLen = Math.max(0, wall - 40) * s;
+  let out = `<defs><pattern id="xp" width="60" height="40" patternUnits="userSpaceOnUse">${hatch(m.id)}</pattern></defs>`;
+  out += `<rect x="${x0.toFixed(1)}" y="30" width="${tw.toFixed(1)}" height="172" fill="url(#xp)" style="stroke:var(--fg)" stroke-width="1.2"/>`;
+  out += `<rect class="chan" x="${x0.toFixed(1)}" y="${(yc - ch / 2).toFixed(1)}" width="${tw.toFixed(1)}" height="${ch.toFixed(1)}"/>`;
+  const cx0 = x0 + tw;                                           // коронка заходить праворуч
+  out += `<line class="crownbar" x1="${(cx0 - Math.min(cl, tw)).toFixed(1)}" y1="18" x2="${cx0.toFixed(1)}" y2="18"/>`;
+  if (extLen > 0) out += `<line class="ext" x1="${x0.toFixed(1)}" y1="18" x2="${(cx0 - cl).toFixed(1)}" y2="18"/>`;
+  out += `<text x="${(x0).toFixed(1)}" y="11">${extLen > 0 ? 'коронка 400 + удължител' : 'коронка 400 мм'}</text>`;
+  out += `<line class="dim" x1="${x0.toFixed(1)}" y1="214" x2="${cx0.toFixed(1)}" y2="214"/><line class="dim" x1="${x0.toFixed(1)}" y1="208" x2="${x0.toFixed(1)}" y2="220"/><line class="dim" x1="${cx0.toFixed(1)}" y1="208" x2="${cx0.toFixed(1)}" y2="220"/>`;
+  out += `<text x="${(x0 + tw / 2).toFixed(1)}" y="228" text-anchor="middle">${wall} см</text>`;
+  const lx = Math.min(352, cx0 + 8);
+  out += `<text x="${lx.toFixed(1)}" y="${(yc + 4).toFixed(1)}" text-anchor="${lx > 300 ? 'end' : 'start'}">Ø${S.d}</text>`;
+  sv.innerHTML = out;
+}
+
+function renderCalc() {
+  const m = MATS.find(x => x.id === S.mat);
+  $$('.mat', matsBox).forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === S.mat)));
+  $$('.chip', wallBox).forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === S.wall)));
+  $('#matName').textContent = m.name;
+  wallRange.value = S.wall; $('#wallVal').textContent = `${S.wall} см`;
+  calcDia.value = S.d; $('#calcD').textContent = `Ø${S.d} · R${fmt1(S.d / 2).replace(',0', '')}`;
+  $('#qty').textContent = S.qty;
+  const per = pcm(S.d) * m.k, hole = per * S.wall;
+  let sum = hole * S.qty; const ex = (S.high ? 1.2 : 1) * (S.urgent ? 1.25 : 1); sum *= ex;
+  const total = Math.max(40, Math.round(sum));
+  countTo(total);
+  const v = vcon(S.d) / m.hard, mins = Math.round(15 + S.qty * (S.wall / v) + (S.qty - 1) * 6);
+  const time = mins >= 60 ? `${Math.floor(mins / 60)} ч ${mins % 60} мин` : `${mins} мин`;
+  let L = `<div><span>${m.name}, Ø${S.d}, ${fmt2(per)} €/см × ${S.wall} см</span><span>${fmt(hole)} €</span></div>`;
+  if (S.qty > 1) L += `<div><span>× ${S.qty} отвора</span><span>${fmt(hole * S.qty)} €</span></div>`;
+  if (S.high) L += `<div class="m"><span>Височина над 3 м</span><span>+20%</span></div>`;
+  if (S.urgent) L += `<div class="m"><span>Посещение днес</span><span>+25%</span></div>`;
+  if (sum < 40) L += `<div class="m"><span>Минимална поръчка</span><span>40 €</span></div>`;
+  L += `<div class="m"><span>Време за работа</span><span>≈ ${time}</span></div>`;
+  $('#lines').innerHTML = L;
+  let N = '';
+  if (S.wall > 40) N += `<p>Стената е по-дебела от работната дължина на коронката (400 мм). Слагаме удължител, цената на сантиметър е същата.</p>`;
+  if (S.mat === 'rc') N += `<p>Арматурата режем заедно с бетона. Ако трябва да се заобиколи, ще я открием с металотърсач преди началото.</p>`;
+  if (S.d >= 250 && S.mat !== 'aerated') N += `<p>За Ø${S.d} закрепваме стойката с анкер и работим двама, това вече е включено в цената.</p>`;
+  if (S.mat === 'aerated') N += `<p>Газобетона пробиваме без вода, прахът се събира с прахосмукачка направо от коронката.</p>`;
+  $('#notes').innerHTML = N;
+  drawXsec(m);
+  $('#oDia').value = `Ø${S.d} мм, ${m.name.toLowerCase()} ${S.wall} см, ${S.qty} бр.`;
+}
+
+/* ================= кроки: горизонтальний скрол ================= */
+const steps = $('#process'), track = $('#track'), stepBar = $('#stepBar');
+function sizeSteps() {
+  track.style.transform = '';
+  const horiz = innerWidth >= 900 && !reduce;
+  steps.classList.toggle('h', horiz);
+  if (horiz) { const extra = Math.max(0, track.scrollWidth - innerWidth); steps.style.height = (innerHeight + extra) + 'px'; }
+  else steps.style.height = '';
+}
+function updSteps() {
+  const p = progressOf(steps);
+  stepBar.style.width = (p * 100).toFixed(1) + '%';
+  if (!steps.classList.contains('h')) return;
+  const extra = Math.max(0, track.scrollWidth - innerWidth);
+  track.style.transform = `translate3d(${(-p * extra).toFixed(1)}px,0,0)`;
+}
+if (!reduce) {
+  document.documentElement.classList.add('js-draw');
+  $$('.art .d').forEach(el => { try { el.style.setProperty('--len', Math.ceil(el.getTotalLength() + 2)); } catch (e) { el.style.setProperty('--len', 400); } });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); io.unobserve(e.target); } }), { threshold: .35 });
+  $$('.panel').forEach(p => io.observe(p));
+  setTimeout(() => $$('.panel').forEach(p => p.classList.add('drawn')), 20000);
+}
+
+/* ================= керни ================= */
+const CORES = [
+  { d: 162, len: 400, mat: 'rc', name: 'стоманобетон', note: 'Аспирация в кухня, Каменица' },
+  { d: 52, len: 380, mat: 'brick', name: 'тухла', note: 'Трасе за климатик, Тракия' },
+  { d: 132, len: 250, mat: 'concrete', name: 'бетон', note: 'Канализационен щранг, Смирненски' },
+  { d: 250, len: 300, mat: 'rc', name: 'стоманобетон', note: 'Вентилация на кафене, Капана' },
+  { d: 68, len: 120, mat: 'aerated', name: 'газобетон', note: 'Конзола за контакт, Кършияка' },
+  { d: 350, len: 200, mat: 'stone', name: 'камък', note: 'Отвор за комин, Остромила' }
+];
+const shelf = $('#shelf'), KS = .42;
+CORES.forEach((c, i) => {
+  const w = c.d * KS, h = c.len * KS, ry = Math.max(3, w * .16);
+  const pid = 'cp' + i;
+  let rebar = '';
+  if (c.mat === 'rc') rebar = `<rect x="-2" y="${(h * .3).toFixed(1)}" width="${(w + 4).toFixed(1)}" height="4" rx="2" style="fill:var(--steel);stroke:var(--fg)" stroke-width=".6"/><rect x="-2" y="${(h * .72).toFixed(1)}" width="${(w + 4).toFixed(1)}" height="4" rx="2" style="fill:var(--steel);stroke:var(--fg)" stroke-width=".6"/>`;
+  const fill = c.mat === 'stone' ? `<rect width="${w}" height="${h}" fill="url(#${pid})"/>` : `<rect width="${w}" height="${h}" fill="url(#${pid})"/>`;
+  const el = document.createElement('figure'); el.className = 'core rv'; el.style.setProperty('--dl', (i * .08) + 's'); el.style.margin = '0';
+  el.innerHTML = `<svg width="${(w + 6).toFixed(0)}" height="${(h + ry * 2 + 4).toFixed(0)}" viewBox="-3 ${(-ry - 2).toFixed(1)} ${(w + 6).toFixed(1)} ${(h + ry * 2 + 4).toFixed(1)}" role="img" aria-label="Ядка Ø${c.d} × ${c.len} мм">
+    <defs><pattern id="${pid}" width="60" height="40" patternUnits="userSpaceOnUse">${hatch(c.mat)}</pattern>
+      <linearGradient id="${pid}g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+    ${fill}${rebar}<rect width="${w}" height="${h}" fill="url(#${pid}g)"/>
+    <ellipse cx="${(w / 2).toFixed(1)}" cy="${h.toFixed(1)}" rx="${(w / 2).toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#${pid})" style="stroke:var(--fg)" stroke-width="1"/>
+    <path d="M0 0 V${h.toFixed(1)} M${w.toFixed(1)} 0 V${h.toFixed(1)}" style="stroke:var(--fg)" stroke-width="1"/>
+    <ellipse cx="${(w / 2).toFixed(1)}" cy="0" rx="${(w / 2).toFixed(1)}" ry="${ry.toFixed(1)}" fill="url(#${pid})" style="stroke:var(--fg)" stroke-width="1"/>
+  </svg><figcaption><div class="c1">Ø${c.d} × ${c.len} мм</div><div class="c2">${c.name}<br>${c.note}</div></figcaption>`;
+  shelf.appendChild(el);
+});
+
+/* поява блоків */
+if (!reduce) {
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach(el => ro.observe(el));
+}
+
+/* заявка */
+$('#orderForm').addEventListener('submit', e => { e.preventDefault(); $('#sent').hidden = false; });
+
+/* ================= скрол і ресайз ================= */
+let ticking = false;
+function onScroll() {
+  vel += Math.abs(scrollY - lastY); lastY = scrollY;
+  if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); updSteps(); }); }
+}
+addEventListener('scroll', onScroll, { passive: true });
+let rt = 0;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); sizeSteps(); updSteps(); }, 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { layout(); });
+new MutationObserver(() => layout()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+renderDia(); renderCalc(); layout(); sizeSteps(); updSteps();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sizeSteps(); updSteps(); });
+})();
+</script>
+
+</body>
+</html>
