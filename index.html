@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Диамантено пробиване на отвори в бетон, тухла и камък, Ø12–500 мм. Калкулатор на цената по диаметър, материал и дебелина на стената.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='none' stroke='%2313798E' stroke-width='3'/%3E%3Ccircle cx='14' cy='14' r='5' fill='%2313798E'/%3E%3C/svg%3E">
-<title>Керн Диамантено Пробиване</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="JG Diamond Drilling — диамантено пробиване и рязане на бетон в Пловдив. Калкулатор на цената по диаметър, материал и дебелина на стената.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23111A27'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='16' text-anchor='middle'%3E%3Ctspan fill='%23D9981A'%3EJ%3C/tspan%3E%3Ctspan fill='%23C4CCCF'%3EG%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<title>JG Diamond Drilling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tektur:wght@500;700;800&display=swap">
@@ -13,23 +14,23 @@
 /* Layout: креслення по бетону — розмірні лінії, знак Ø і міліметри задають ритм; темна порожнина отвору як другий план сторінки */
 :root{
   --bg:#E2E3DE; --bg-2:#D3D6D0; --fg:#15191B; --muted:#4F5757; --line:#B2B7B0;
-  --deep:#192024; --deep-2:#232C31; --on-deep:#E6ECEA; --on-deep-muted:#9AA6A7;
-  --water:#13798E; --water-2:#5CC4D6; --spark:#C9561F; --steel:#86929A; --steel-2:#C4CCCF;
-  --wall:#BDC0B9; --wall-2:#9EA29A; --paper:#ECEDE9; --seg:#2A3034;
+  --deep:#111A27; --deep-2:#1B2738; --on-deep:#E6ECEA; --on-deep-muted:#9AA6A7;
+  --water:#1D5FD0; --water-2:#86ABFF; --spark:#D9981A; --steel:#86929A; --steel-2:#C4CCCF;
+  --wall:#BDC0B9; --wall-2:#9EA29A; --paper:#ECEDE9; --seg:#2A3034; --brick:#C4673A;
   --f-display:"Tektur","Arial Narrow",system-ui,sans-serif;
   --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121618; --bg-2:#1A2023; --fg:#E4E8E6; --muted:#9AA4A4; --line:#2E373A;
-  --deep:#0A0D0F; --deep-2:#151C20; --on-deep:#E4EBE9; --on-deep-muted:#8E9B9C;
-  --water:#4DB6CA; --water-2:#7FD6E4; --spark:#FF7A3A; --steel:#9AA5AA; --steel-2:#CBD3D6;
-  --wall:#4B504E; --wall-2:#373C3A; --paper:#191E20; --seg:#0E1214; color-scheme:dark}}
+  --deep:#0A0F17; --deep-2:#141D2A; --on-deep:#E4EBE9; --on-deep-muted:#8E9B9C;
+  --water:#6B9BFF; --water-2:#9DBBFF; --spark:#F2B43C; --steel:#9AA5AA; --steel-2:#CBD3D6;
+  --wall:#4B504E; --wall-2:#373C3A; --paper:#191E20; --seg:#0E1214; --brick:#A85A36; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121618; --bg-2:#1A2023; --fg:#E4E8E6; --muted:#9AA4A4; --line:#2E373A;
-  --deep:#0A0D0F; --deep-2:#151C20; --on-deep:#E4EBE9; --on-deep-muted:#8E9B9C;
-  --water:#4DB6CA; --water-2:#7FD6E4; --spark:#FF7A3A; --steel:#9AA5AA; --steel-2:#CBD3D6;
-  --wall:#4B504E; --wall-2:#373C3A; --paper:#191E20; --seg:#0E1214; color-scheme:dark}
+  --deep:#0A0F17; --deep-2:#141D2A; --on-deep:#E4EBE9; --on-deep-muted:#8E9B9C;
+  --water:#6B9BFF; --water-2:#9DBBFF; --spark:#F2B43C; --steel:#9AA5AA; --steel-2:#CBD3D6;
+  --wall:#4B504E; --wall-2:#373C3A; --paper:#191E20; --seg:#0E1214; --brick:#A85A36; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -54,7 +55,9 @@ a{color:inherit}
 .top{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--f-display);letter-spacing:.06em}
-.logo svg{width:28px;height:28px}
+.logo .mark{font:800 21px/1 var(--f-display);letter-spacing:-.03em;padding:6px 7px 5px;border-radius:3px;background:var(--deep);color:var(--steel-2)}
+.logo .mark b{color:var(--spark);font-weight:800}
+.logo .word{font:600 10.5px/1.1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase}
 .nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
 .nav a{text-decoration:none;color:var(--muted)}
 .nav a:hover{color:var(--fg)}
@@ -85,7 +88,7 @@ a{color:inherit}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,560px) 1fr}
 .hero .copy{pointer-events:auto;display:grid;gap:22px;position:relative}
 .hero .copy::before{content:"";position:absolute;inset:-60px -120px -60px -400px;background:radial-gradient(closest-side,color-mix(in srgb,var(--wall) 85%,transparent),transparent);z-index:-1}
-.hero h1{font-size:clamp(42px,6.4vw,88px)}
+.hero h1{font-size:clamp(36px,5.2vw,74px)}
 .hero h1 em{font-style:normal;color:var(--water)}
 .hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:46ch;color:var(--fg)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -167,6 +170,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .calc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);margin-top:48px;align-items:start}
 .field{display:grid;gap:12px;padding-block:22px;border-top:1px solid var(--line)}
 .field:first-child{border-top:0;padding-top:0}
+.field[hidden]{display:none}
 .field>.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .field>.lbl b{font:700 20px var(--f-display);letter-spacing:0;text-transform:none;color:var(--fg);font-variant-numeric:tabular-nums}
 .mats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -202,6 +206,15 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
 .xsec .crownbar{stroke:var(--steel);stroke-width:6}
 .xsec .ext{stroke:var(--spark);stroke-width:6;stroke-dasharray:6 4}
 .xsec .chan{fill:var(--deep)}
+.xsec .cutln{fill:none;stroke:var(--spark);stroke-width:3.5}
+.modes{display:inline-flex;gap:4px;padding:4px;margin-top:36px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.mode{font:600 15px/1 var(--f-body);padding:12px 20px;border:0;border-radius:3px;background:transparent;color:var(--muted);cursor:pointer}
+.mode[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.modes+.calc-grid{margin-top:28px}
+.dims2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dims2 label{display:grid;gap:4px;font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dims2 b{color:var(--fg);font:700 18px var(--f-display);letter-spacing:0}
+.calc .dims2 input[type=range]{color:var(--fg)}
 .lines{display:grid;gap:8px;font-size:15px}
 .lines div{display:flex;justify-content:space-between;gap:16px}
 .lines span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -210,6 +223,54 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
 .notes p{padding-left:12px;border-left:2px solid var(--spark)}
 .fine{font-size:13px;color:var(--muted)}
 @media (max-width:899px){.calc-head,.calc-grid{grid-template-columns:1fr}.mats{grid-template-columns:repeat(3,minmax(0,1fr))}.result{position:static}.calc{padding-block:80px}}
+
+/* ---------- cutting ---------- */
+.cut{background:var(--bg);scroll-margin-top:0}
+.cut-pin{position:relative;height:200vh}
+.cut-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:60px}
+.cut-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cut h2{font-size:clamp(32px,4.2vw,56px);margin-top:14px}
+.cut .sub{margin-top:16px;color:var(--muted);max-width:46ch}
+.cut-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:28px 0 0;background:var(--line);border:1px solid var(--line)}
+.cut-read div{background:var(--bg);padding:12px 14px;min-width:0}
+.cut-read dt{font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cut-read dd{margin:6px 0 0;font:700 22px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.cut-vis{margin:0;display:flex;justify-content:center}
+.cut-vis svg{width:100%;height:auto;max-height:calc(100svh - 110px);display:block}
+.cwall{fill:var(--wall)}
+.cfloor{fill:var(--wall-2)}
+.chole{fill:var(--deep)}
+.cdone{font:800 30px var(--f-display);fill:var(--spark);opacity:0}
+#cBlock{transform-box:fill-box;transform-origin:center}
+.cmark{fill:none;stroke:var(--water);stroke-width:1.6;stroke-dasharray:7 6}
+.cpath{fill:none;stroke:var(--deep);stroke-width:4.5}
+.cdl{stroke:var(--fg);stroke-width:1}
+.cdim{font:500 13px var(--f-mono);fill:var(--fg)}
+.dblade{fill:var(--steel-2);stroke:var(--seg);stroke-width:1.5}
+.dcore{fill:none;stroke:var(--steel);stroke-width:1}
+.dseg{fill:var(--seg)}
+.dslot{stroke:var(--steel);stroke-width:2.5;stroke-linecap:round}
+.dhub{fill:var(--seg)}
+.dbolt{fill:var(--spark)}
+.dguard{fill:var(--spark);opacity:.94}
+.fx-w{fill:var(--water)}
+.fx-d{fill:var(--wall-2)}
+.cut-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:24px 100px}
+.cut-list article{border-top:2px solid var(--fg);padding-top:16px;display:grid;gap:8px;align-content:start}
+.cut-list h3{font-size:21px;line-height:1.1}
+.cut-list p{color:var(--muted);font-size:15.5px}
+@media (max-width:899px){
+  .cut-grid{grid-template-columns:1fr;gap:14px}
+  .cut .sub{display:none}
+  .cut h2{font-size:30px}
+  .cut-read{margin-top:14px}
+  .cut-read div{padding:10px 12px}
+  .cut-read dd{font-size:18px}
+  .cut-vis svg{max-height:calc(100svh - 290px)}
+  .cut-list{grid-template-columns:1fr 1fr}
+}
+@media (max-width:599px){.cut-list{grid-template-columns:1fr;padding-bottom:80px}}
+@media (prefers-reduced-motion: reduce){.cut-pin{height:auto}.cut-stage{position:static;height:auto;padding-block:90px 20px}}
 
 /* ---------- process ---------- */
 .steps{position:relative;background:var(--bg-2);scroll-margin-top:60px}
@@ -267,7 +328,7 @@ td:nth-child(3)::before{content:"";display:inline-block;width:7px;height:7px;bor
 .order .sub{margin-top:18px;color:var(--on-deep-muted);max-width:42ch}
 .phone{margin-top:30px;display:grid;gap:6px}
 .phone .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-deep-muted)}
-.phone .v{font:700 clamp(26px,3vw,36px) var(--f-display);user-select:all}
+.phone .v{text-decoration:none;font:700 clamp(26px,3vw,36px) var(--f-display);user-select:all}
 form{display:grid;gap:14px}
 form label{display:grid;gap:7px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-deep-muted)}
 .order select,.order input,.order textarea{background:var(--deep-2);border-color:color-mix(in srgb,var(--on-deep) 20%,transparent);color:var(--on-deep);font-family:var(--f-body);text-transform:none;letter-spacing:0}
@@ -279,6 +340,7 @@ form label{display:grid;gap:7px;font-family:var(--f-mono);font-size:12px;letter-
 @media (max-width:599px){
   .dlabel{font-size:24px}.ruler text{font-size:21px}.dimtxt{font-size:36px}.rtxt{font-size:27px}
   .dia-vis figcaption{font-size:12.5px}
+  .xsec text{font-size:14px}
   .mat{font-size:12.5px;padding:6px}
   .tbl{border:0;overflow:visible}
   table,tbody,tr,td{display:block;min-width:0;width:auto}
@@ -300,14 +362,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Керн — към началото">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="14" r="5" fill="currentColor"/><line x1="4" y1="24" x2="24" y2="4" stroke="currentColor" stroke-width="2.2"/></svg>
-      КЕРН
-    </a>
+    <a class="logo" href="#top" aria-label="JG Diamond Drilling — към началото"><span class="mark" aria-hidden="true"><b>J</b>G</span><span class="word">Diamond<br>Drilling</span></a>
     <nav class="nav" aria-label="Раздели">
-      <a href="#diameter">Диаметър</a><a href="#calc">Калкулатор</a><a href="#process">Как работим</a><a href="#cores">Ядки</a>
+      <a href="#diameter">Пробиване</a><a href="#cutting">Рязане</a><a href="#calc">Калкулатор</a><a href="#process">Как работим</a>
     </nav>
-    <a class="btn" href="#order">Повикайте майстор</a>
+    <a class="btn" href="tel:+359877430815">0877 430 815</a>
   </div>
 </header>
 
@@ -338,12 +397,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="hero">
         <div class="wrap">
           <div class="copy">
-            <p class="eyebrow">Диамантено пробиване · Пловдив</p>
-            <h1>Кръгли отвори в&nbsp;бетон. <em>Ø12–500&nbsp;мм.</em></h1>
-            <p class="lead">Пробиваме отвори за вентилация, канализация, климатици и контакти. Коронката с диамантени сегменти реже с вода, затова стената не се напуква, а прахът не се разнася из жилището.</p>
+            <p class="eyebrow">JG Diamond Drilling · Пловдив и областта</p>
+            <h1>Диамантено пробиване <em>и&nbsp;рязане на&nbsp;бетон</em></h1>
+            <p class="lead">Пробиваме отвори Ø12–500 мм за вентилация, канализация и климатици. Изрязваме врати и прозорци в носещи стени. Без удари и пукнатини, с вода вместо прах.</p>
             <div class="cta">
               <a class="btn" href="#calc"><span class="o" aria-hidden="true"></span>Изчислете цената</a>
-              <a class="btn ghost" href="#order">Повикайте майстор</a>
+              <a class="btn ghost" href="tel:+359877430815">Обадете се</a>
             </div>
           </div>
         </div>
@@ -404,12 +463,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section class="cut" id="cutting">
+    <div class="cut-pin" id="cutPin">
+      <div class="cut-stage">
+        <div class="wrap cut-grid">
+          <div class="cut-copy">
+            <p class="eyebrow">Рязане на бетон</p>
+            <h2>Нова врата в носеща стена за един ден</h2>
+            <p class="sub">Стенорезна машина с диамантен диск реже стоманобетон до 60 см от една страна. Ръбовете са равни, без къртене и без пукнатини в съседните стени.</p>
+            <dl class="cut-read">
+              <div><dt>Срез</dt><dd id="cLen">0,0 м</dd></div>
+              <div><dt>Дълбочина</dt><dd>25 см</dd></div>
+              <div><dt>Отвор</dt><dd>90×210</dd></div>
+            </dl>
+          </div>
+          <figure class="cut-vis">
+            <svg id="cutSvg" viewBox="0 0 400 420" role="img" aria-label="Машина с диамантен диск изрязва отвор за врата в бетонна стена">
+              <defs><pattern id="cutAgg" width="90" height="90" patternUnits="userSpaceOnUse"></pattern></defs>
+              <rect width="400" height="400" class="cwall"/>
+              <rect width="400" height="400" fill="url(#cutAgg)"/>
+              <rect y="400" width="400" height="20" class="cfloor"/>
+              <rect x="137" y="106" width="126" height="294" class="chole"/>
+              <text x="200" y="262" text-anchor="middle" class="cdone" id="cDone">90×210</text>
+              <g id="cBlock"><rect x="137" y="106" width="126" height="294" class="cwall"/><rect x="137" y="106" width="126" height="294" fill="url(#cutAgg)"/></g>
+              <path class="cmark" d="M137 400 V106 H263 V400"/>
+              <path id="cPath" class="cpath" d="M137 400 V106 H263 V400"/>
+              <line x1="137" y1="80" x2="263" y2="80" class="cdl"/><line x1="137" y1="74" x2="137" y2="86" class="cdl"/><line x1="263" y1="74" x2="263" y2="86" class="cdl"/>
+              <text x="200" y="68" text-anchor="middle" class="cdim">90 см</text>
+              <line x1="108" y1="106" x2="108" y2="400" class="cdl"/><line x1="102" y1="106" x2="114" y2="106" class="cdl"/>
+              <text x="98" y="258" text-anchor="end" class="cdim">210</text>
+              <g id="cFx"></g>
+              <g id="cDisk" transform="translate(137 400)"><g id="cSpin"></g><path d="M-66 0 A66 66 0 0 1 66 0 Z" class="dguard"/></g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="wrap cut-list">
+      <article><h3>Отвори за врати и прозорци</h3><p>Изрязваме нови отвори в носещи стени от стоманобетон и тухла, с точност до сантиметър.</p></article>
+      <article><h3>Рязане на подове и плочи</h3><p>С фугорез режем бетонни подове, асфалт и плочи за канали, шахти и фуги.</p></article>
+      <article><h3>Демонтаж на конструкции</h3><p>Режем стени, стълбища и колони на блокове и ги изнасяме, без удари и вибрации.</p></article>
+      <article><h3>Рязане с диамантено въже</h3><p>За стени по-дебели от 60 см и масивни основи, където дискът не стига.</p></article>
+    </div>
+  </section>
+
   <section class="calc" id="calc">
     <div class="wrap">
       <div class="calc-head">
         <div><p class="eyebrow">Калкулатор</p><h2>Колко ще струва вашият отвор</h2></div>
-        <p>Цената зависи от диаметъра, дебелината на стената и материала. Смятаме на сантиметър дълбочина, без скрити доплащания за вода или почистване.</p>
+        <p>Изберете услуга, материал и дебелина на стената. Пробиването смятаме на сантиметър дълбочина, рязането на линеен метър срез.</p>
       </div>
+      <div class="modes" role="tablist" aria-label="Вид услуга"><button type="button" class="mode" role="tab" data-m="drill">Пробиване</button><button type="button" class="mode" role="tab" data-m="cut">Рязане</button></div>
       <div class="calc-grid">
         <div>
           <div class="field">
@@ -421,7 +525,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <div class="chips" role="radiogroup" aria-label="Типична дебелина" id="wallPresets"></div>
             <input type="range" id="wall-cm" min="5" max="150" step="1" value="25" aria-label="Дебелина на стената, см">
           </div>
-          <div class="field">
+          <div class="field" id="fDrill">
             <div class="lbl"><span>Диаметър и брой</span><b id="calcD">Ø132 · R66</b></div>
             <div class="inline">
               <select id="calcDia" aria-label="Диаметър на коронката"></select>
@@ -430,6 +534,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               </div>
               <a href="#diameter" class="fine">подбор по предназначение ↑</a>
             </div>
+          </div>
+          <div class="field" id="fCut" hidden>
+            <div class="lbl"><span>Отвор</span><b id="cutVal">Врата 90×210</b></div>
+            <div class="chips" role="radiogroup" aria-label="Вид отвор" id="openings"></div>
+            <div class="dims2">
+              <label for="oW">Ширина, см <b id="oWv">90</b><input type="range" id="oW" min="30" max="300" step="5" value="90"></label>
+              <label for="oH">Височина, см <b id="oHv">210</b><input type="range" id="oH" min="30" max="300" step="5" value="210"></label>
+            </div>
+            <label class="check"><input type="checkbox" id="haul"> Изнасяне на отпадъка <small>+12 €/м²</small></label>
           </div>
           <div class="field">
             <div class="lbl"><span>Условия</span></div>
@@ -522,9 +635,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap order-grid">
       <div>
         <p class="eyebrow">Заявка</p>
-        <h2>Идваме с коронка в нужния диаметър</h2>
-        <p class="sub">Оставете телефон и майсторът ще ви се обади до 15 минути, за да уточни стената и часа.</p>
-        <div class="phone"><span class="k">Телефон (демо)</span><span class="v">+359 32 000 000</span></div>
+        <h2>Идваме с правилната машина за вашата стена</h2>
+        <p class="sub">Обадете се или оставете телефон и ще ви върнем обаждане до 15 минути, за да уточним стената и часа.</p>
+        <div class="phone"><span class="k">Телефон</span><a class="v" href="tel:+359877430815">0877 430 815</a></div>
       </div>
       <div>
         <form id="orderForm" novalidate>
@@ -536,7 +649,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <label for="oArea">Квартал
               <select id="oArea"><option>Централен</option><option>Тракия</option><option>Кършияка</option><option>Смирненски</option><option>Каменица</option><option>Южен</option></select>
             </label>
-            <label for="oDia">Диаметър<input type="text" id="oDia" value="Ø132 мм, бетон 25 см, 1 бр."></label>
+            <label for="oDia">Задача<input type="text" id="oDia" value="Ø132 мм, бетон 25 см, 1 бр."></label>
           </div>
           <label for="oNote">Коментар<textarea id="oNote" rows="3" placeholder="Например: аспирация в кухнята, носеща стена"></textarea></label>
           <button class="btn" type="submit">Изпратете заявка</button>
@@ -546,7 +659,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>КЕРН · диамантено пробиване на бетон, тухла и камък</span><span>Демо концепция на сайт. Фирмата, цените и телефонът са измислени.</span></div></footer>
+<footer><div class="wrap"><span>JG Diamond Drilling ЕООД · диамантено пробиване и рязане на бетон · Пловдив</span><span>Концепция на сайт. Цените в калкулатора са примерни.</span></div></footer>
 
 <script>
 (() => {
@@ -727,7 +840,7 @@ const MATS = [
   { id: 'stone', name: 'Камък', k: 1.25, hard: 1.35 }
 ];
 const WALLS = [[10, 'Преграда 10'], [20, 'Плоча 20'], [25, 'Тухла 25'], [38, 'Тухла 38'], [51, 'Тухла 51'], [60, 'Основи 60']];
-const S = { d: 132, purpose: 'sewer', mat: 'concrete', wall: 25, qty: 1, high: false, urgent: false };
+const S = { d: 132, purpose: 'sewer', mat: 'concrete', wall: 25, qty: 1, high: false, urgent: false, mode: 'drill', open: 'door', ow: 90, oh: 210, haul: false };
 
 const pcm = d => .3 + .011 * d;                                 // € за см дълбочина в бетон
 const segs = d => d < 42 ? null : Math.max(4, Math.round(Math.PI * d / 38));
@@ -739,7 +852,7 @@ const vcon = d => clamp(7 - d / 90, 1.2, 7);                    // см/хв у 
   const pat = $('#aggD'), R2 = rng(5); let s = '';
   for (let i = 0; i < 60; i++) { const r = .8 + Math.pow(R2(), 3) * 5; s += `<ellipse cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * (.6 + R2() * .4)).toFixed(1)}" style="fill:var(--wall-2)" opacity="${(.35 + R2() * .4).toFixed(2)}"/>`; }
   for (let i = 0; i < 26; i++) s += `<circle cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" r="${(.5 + R2()).toFixed(1)}" style="fill:var(--deep)" opacity=".35"/>`;
-  pat.innerHTML = s;
+  pat.innerHTML = s; $('#cutAgg').innerHTML = s;
   let ru = '';
   for (let x = 0; x <= 600; x += 10) {
     const big = x % 100 === 0, mid = x % 50 === 0;
@@ -793,7 +906,7 @@ function renderDia() {
 function hatch(id) {
   const w = 60, h = 40;
   if (id === 'aerated') { let s = ''; const R2 = rng(3); for (let i = 0; i < 22; i++) s += `<circle cx="${(R2() * w).toFixed(1)}" cy="${(R2() * h).toFixed(1)}" r="${(1 + R2() * 2.4).toFixed(1)}" style="fill:none;stroke:var(--wall-2)" stroke-width="1"/>`; return `<rect width="${w}" height="${h}" style="fill:var(--paper)"/>${s}`; }
-  if (id === 'brick') { let s = `<rect width="${w}" height="${h}" style="fill:var(--spark)" opacity=".55"/>`; for (let y = 0; y < h; y += 10) { s += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" style="stroke:var(--paper)" stroke-width="1.6"/>`; for (let x = (y / 10) % 2 ? 0 : 12; x < w; x += 24) s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 10}" style="stroke:var(--paper)" stroke-width="1.6"/>`; } return s; }
+  if (id === 'brick') { let s = `<rect width="${w}" height="${h}" style="fill:var(--brick)" opacity=".85"/>`; for (let y = 0; y < h; y += 10) { s += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" style="stroke:var(--paper)" stroke-width="1.6"/>`; for (let x = (y / 10) % 2 ? 0 : 12; x < w; x += 24) s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 10}" style="stroke:var(--paper)" stroke-width="1.6"/>`; } return s; }
   if (id === 'stone') return `<rect width="${w}" height="${h}" style="fill:var(--wall-2)"/><path d="M0 14 L18 10 L26 0 M18 10 L22 26 L0 30 M22 26 L40 22 L46 0 M40 22 L44 40 M40 22 L60 18 M22 26 L28 40" style="fill:none;stroke:var(--paper)" stroke-width="1.4"/>`;
   let s = `<rect width="${w}" height="${h}" style="fill:var(--wall)"/>`; const R2 = rng(id === 'rc' ? 9 : 4);
   for (let i = 0; i < 26; i++) { const r = .6 + Math.pow(R2(), 2) * 2.4; s += `<circle cx="${(R2() * w).toFixed(1)}" cy="${(R2() * h).toFixed(1)}" r="${r.toFixed(1)}" style="fill:var(--wall-2)"/>`; }
@@ -818,6 +931,26 @@ $('#qMinus').addEventListener('click', () => { S.qty = Math.max(1, S.qty - 1); r
 $('#qPlus').addEventListener('click', () => { S.qty = Math.min(40, S.qty + 1); renderCalc(); });
 $('#high').addEventListener('change', e => { S.high = e.target.checked; renderCalc(); });
 $('#urgent').addEventListener('change', e => { S.urgent = e.target.checked; renderCalc(); });
+$$('.mode').forEach(b => b.addEventListener('click', () => { S.mode = b.dataset.m; renderCalc(); }));
+const OPEN = [
+  { id: 'door', name: 'Врата', w: 90, h: 210, floor: true },
+  { id: 'door2', name: 'Двукрила врата', w: 140, h: 210, floor: true },
+  { id: 'win', name: 'Прозорец', w: 120, h: 140, sill: 90 },
+  { id: 'shaft', name: 'Шахта', w: 60, h: 60, sill: 60 },
+  { id: 'custom', name: 'Собствен', sill: 60 }
+];
+const openBox = $('#openings');
+OPEN.forEach(o => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'radio'); b.dataset.id = o.id;
+  b.textContent = o.w ? `${o.name} ${o.w}×${o.h}` : o.name;
+  b.addEventListener('click', () => { S.open = o.id; if (o.w) { S.ow = o.w; S.oh = o.h; } renderCalc(); });
+  openBox.appendChild(b);
+});
+$('#oW').addEventListener('input', e => { S.open = 'custom'; S.ow = +e.target.value; renderCalc(); });
+$('#oH').addEventListener('input', e => { S.open = 'custom'; S.oh = +e.target.value; renderCalc(); });
+$('#haul').addEventListener('change', e => { S.haul = e.target.checked; renderCalc(); });
+const curOpen = () => OPEN.find(x => x.id === S.open);
+const cutLen = () => (curOpen().floor ? 2 * S.oh + S.ow : 2 * (S.oh + S.ow)) / 100;   // м зрізу
 
 let shown = 0, tween = 0;
 function countTo(v) {
@@ -847,35 +980,67 @@ function drawXsec(m) {
   sv.innerHTML = out;
 }
 
+function drawFront(m, len) {
+  const o = curOpen(), W = S.ow, H = S.oh, sill = o.floor ? 0 : o.sill;
+  const ww = W + 140, wh = Math.max(sill + H + 50, 200);
+  const s = Math.min(330 / ww, 170 / wh), yb = 198;
+  const x0 = (360 - ww * s) / 2, y0 = yb - wh * s, ox = 180 - W * s / 2, oy = yb - (sill + H) * s, ow = W * s, oh = H * s;
+  const d = o.floor ? `M${ox.toFixed(1)} ${yb} V${oy.toFixed(1)} H${(ox + ow).toFixed(1)} V${yb}` : `M${ox.toFixed(1)} ${oy.toFixed(1)} h${ow.toFixed(1)} v${oh.toFixed(1)} h${(-ow).toFixed(1)} Z`;
+  let out = `<defs><pattern id="xp" width="60" height="40" patternUnits="userSpaceOnUse">${hatch(m.id)}</pattern></defs>`;
+  out += `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(ww * s).toFixed(1)}" height="${(wh * s).toFixed(1)}" fill="url(#xp)" style="stroke:var(--fg)" stroke-width="1.2"/>`;
+  out += `<rect class="chan" x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${ow.toFixed(1)}" height="${oh.toFixed(1)}"/><path class="cutln" d="${d}"/>`;
+  out += `<text x="180" y="${(oy - 7).toFixed(1)}" text-anchor="middle">${W} см</text>`;
+  out += `<text x="${(ox - 6).toFixed(1)}" y="${(oy + oh / 2 + 4).toFixed(1)}" text-anchor="end">${H}</text>`;
+  out += `<text x="180" y="222" text-anchor="middle">срез ${fmt1(len)} м · стена ${S.wall} см</text>`;
+  $('#xsec').innerHTML = out;
+}
+
 function renderCalc() {
-  const m = MATS.find(x => x.id === S.mat);
+  const m = MATS.find(x => x.id === S.mat), cut = S.mode === 'cut';
+  $$('.mode').forEach(b => b.setAttribute('aria-selected', String(b.dataset.m === S.mode)));
+  $('#fDrill').hidden = cut; $('#fCut').hidden = !cut;
   $$('.mat', matsBox).forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === S.mat)));
   $$('.chip', wallBox).forEach(b => b.setAttribute('aria-checked', String(+b.dataset.v === S.wall)));
   $('#matName').textContent = m.name;
   wallRange.value = S.wall; $('#wallVal').textContent = `${S.wall} см`;
-  calcDia.value = S.d; $('#calcD').textContent = `Ø${S.d} · R${fmt1(S.d / 2).replace(',0', '')}`;
-  $('#qty').textContent = S.qty;
-  const per = pcm(S.d) * m.k, hole = per * S.wall;
-  let sum = hole * S.qty; const ex = (S.high ? 1.2 : 1) * (S.urgent ? 1.25 : 1); sum *= ex;
-  const total = Math.max(40, Math.round(sum));
-  countTo(total);
-  const v = vcon(S.d) / m.hard, mins = Math.round(15 + S.qty * (S.wall / v) + (S.qty - 1) * 6);
-  const time = mins >= 60 ? `${Math.floor(mins / 60)} ч ${mins % 60} мин` : `${mins} мин`;
-  let L = `<div><span>${m.name}, Ø${S.d}, ${fmt2(per)} €/см × ${S.wall} см</span><span>${fmt(hole)} €</span></div>`;
-  if (S.qty > 1) L += `<div><span>× ${S.qty} отвора</span><span>${fmt(hole * S.qty)} €</span></div>`;
+  const ex = (S.high ? 1.2 : 1) * (S.urgent ? 1.25 : 1);
+  let L = '', N = '', sum, mins;
+  if (!cut) {
+    calcDia.value = S.d; $('#calcD').textContent = `Ø${S.d} · R${fmt1(S.d / 2).replace(',0', '')}`;
+    $('#qty').textContent = S.qty;
+    const per = pcm(S.d) * m.k, hole = per * S.wall;
+    sum = hole * S.qty * ex;
+    mins = Math.round(15 + S.qty * (S.wall / (vcon(S.d) / m.hard)) + (S.qty - 1) * 6);
+    L += `<div><span>${m.name}, Ø${S.d}, ${fmt2(per)} €/см × ${S.wall} см</span><span>${fmt(hole)} €</span></div>`;
+    if (S.qty > 1) L += `<div><span>× ${S.qty} отвора</span><span>${fmt(hole * S.qty)} €</span></div>`;
+    if (S.wall > 40) N += `<p>Стената е по-дебела от работната дължина на коронката (400 мм). Слагаме удължител, цената на сантиметър е същата.</p>`;
+    if (S.mat === 'rc') N += `<p>Арматурата режем заедно с бетона. Ако трябва да се заобиколи, ще я открием с металотърсач преди началото.</p>`;
+    if (S.d >= 250 && S.mat !== 'aerated') N += `<p>За Ø${S.d} закрепваме стойката с анкер и работим двама, това вече е включено в цената.</p>`;
+    if (S.mat === 'aerated') N += `<p>Газобетона пробиваме без вода, прахът се събира с прахосмукачка направо от коронката.</p>`;
+    drawXsec(m);
+    $('#oDia').value = `Пробиване: Ø${S.d} мм, ${m.name.toLowerCase()} ${S.wall} см, ${S.qty} бр.`;
+  } else {
+    const o = curOpen(), len = cutLen(), rate = .85 * S.wall * m.k, area = S.ow * S.oh / 1e4;
+    $$('.chip', openBox).forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === S.open)));
+    $('#oW').value = S.ow; $('#oH').value = S.oh; $('#oWv').textContent = S.ow; $('#oHv').textContent = S.oh;
+    $('#cutVal').textContent = `${o.name} ${S.ow}×${S.oh}`;
+    sum = (rate * len + (S.haul ? 12 * area : 0)) * ex;
+    mins = Math.round(30 + len * S.wall * .5 * m.hard);
+    L += `<div><span>${m.name} ${S.wall} см, ${fmt2(rate)} €/м × ${fmt1(len)} м</span><span>${fmt(rate * len)} €</span></div>`;
+    if (S.haul) L += `<div><span>Изнасяне, ${fmt1(area)} м²</span><span>${fmt(12 * area)} €</span></div>`;
+    if (S.wall > 60) N += `<p>Стена над 60 см режем от двете страни или с диамантено въже.</p>`;
+    if (S.mat === 'rc' || S.mat === 'concrete') N += `<p>Нов отвор в носеща стена се прави със становище от конструктор и метална рамка за укрепване.</p>`;
+    if (o.floor) N += `<p>При врата режем три страни, долният ръб е на нивото на пода.</p>`;
+    drawFront(m, len);
+    $('#oDia').value = `Рязане: ${o.name.toLowerCase()} ${S.ow}×${S.oh} см, ${m.name.toLowerCase()} ${S.wall} см`;
+  }
   if (S.high) L += `<div class="m"><span>Височина над 3 м</span><span>+20%</span></div>`;
   if (S.urgent) L += `<div class="m"><span>Посещение днес</span><span>+25%</span></div>`;
   if (sum < 40) L += `<div class="m"><span>Минимална поръчка</span><span>40 €</span></div>`;
+  const time = mins >= 60 ? `${Math.floor(mins / 60)} ч ${mins % 60} мин` : `${mins} мин`;
   L += `<div class="m"><span>Време за работа</span><span>≈ ${time}</span></div>`;
-  $('#lines').innerHTML = L;
-  let N = '';
-  if (S.wall > 40) N += `<p>Стената е по-дебела от работната дължина на коронката (400 мм). Слагаме удължител, цената на сантиметър е същата.</p>`;
-  if (S.mat === 'rc') N += `<p>Арматурата режем заедно с бетона. Ако трябва да се заобиколи, ще я открием с металотърсач преди началото.</p>`;
-  if (S.d >= 250 && S.mat !== 'aerated') N += `<p>За Ø${S.d} закрепваме стойката с анкер и работим двама, това вече е включено в цената.</p>`;
-  if (S.mat === 'aerated') N += `<p>Газобетона пробиваме без вода, прахът се събира с прахосмукачка направо от коронката.</p>`;
-  $('#notes').innerHTML = N;
-  drawXsec(m);
-  $('#oDia').value = `Ø${S.d} мм, ${m.name.toLowerCase()} ${S.wall} см, ${S.qty} бр.`;
+  $('#lines').innerHTML = L; $('#notes').innerHTML = N;
+  countTo(Math.max(40, Math.round(sum)));
 }
 
 /* ================= кроки: горизонтальний скрол ================= */
@@ -939,11 +1104,63 @@ if (!reduce) {
 /* заявка */
 $('#orderForm').addEventListener('submit', e => { e.preventDefault(); $('#sent').hidden = false; });
 
+/* ================= рязане: диск по контуру скролом ================= */
+const cutPin = $('#cutPin'), cPath = $('#cPath'), cDisk = $('#cDisk'), cSpin = $('#cSpin'), cBlock = $('#cBlock'), cDone = $('#cDone'), cLenEl = $('#cLen');
+const CL = cPath.getTotalLength();
+cPath.style.strokeDasharray = CL;
+(function () {
+  let g = '<circle r="54" class="dblade"/><circle r="40" class="dcore"/>';
+  for (let i = 0; i < 20; i++) g += `<rect x="-5" y="-58" width="10" height="7" rx="1" class="dseg" transform="rotate(${i * 18})"/>`;
+  for (let i = 0; i < 6; i++) g += `<line x1="0" y1="-28" x2="0" y2="-44" class="dslot" transform="rotate(${i * 60 + 15})"/>`;
+  $('#cSpin').innerHTML = g + '<circle r="11" class="dhub"/><circle r="3.5" class="dbolt"/>';
+})();
+const FX = [], fxG = $('#cFx');
+for (let i = 0; i < 60; i++) { const el = document.createElementNS(NS, 'circle'); el.setAttribute('r', 0); fxG.appendChild(el); FX.push({ el, l: 0 }); }
+let cutP = 0, cutVel = 0, cAng = 0, cAcc = 0, cLast = 0, cutRun = false, fxI = 0, cPt = { x: 137, y: 400 };
+
+function updCut() {
+  const p = cutP = reduce ? 1 : progressOf(cutPin);
+  const c = inv(.06, .72, p), e = ease(inv(.76, .94, p));
+  cPath.style.strokeDashoffset = (CL * (1 - c)).toFixed(1);
+  const pt = cPath.getPointAtLength(CL * c); cPt = pt;
+  cDisk.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+  cDisk.style.opacity = (1 - inv(.72, .8, p)).toFixed(3);
+  cBlock.style.transform = `translateY(${(30 * e).toFixed(1)}px) scale(${(1 + .1 * e).toFixed(3)})`;
+  cBlock.style.opacity = (1 - e).toFixed(3);
+  cDone.style.opacity = e.toFixed(3);
+  cLenEl.textContent = `${fmt1(c * 5.1)} м`;
+}
+
+function spawn() {
+  const q = FX[fxI++ % FX.length], a = Math.PI * (.1 + Math.random() * .8), sp = 1.5 + Math.random() * 3, dir = Math.random() < .5 ? 1 : -1;
+  q.x = cPt.x + Math.cos(a) * 54; q.y = cPt.y + Math.sin(a) * 54;
+  q.vx = -Math.sin(a) * sp * dir + (Math.random() - .5); q.vy = -Math.random() * 2.2;
+  q.w = Math.random() < .65; q.s = q.w ? 1.6 + Math.random() * 1.8 : 1 + Math.random() * 1.2; q.l = 1;
+  q.el.setAttribute('class', q.w ? 'fx-w' : 'fx-d');
+}
+
+function cutFrame(t) {
+  const dt = Math.min(.05, (t - (cLast || t)) / 1000); cLast = t;
+  const active = cutP > .06 && cutP < .72, v = clamp(cutVel / 40, 0, 1);
+  cAng = (cAng + (active ? 700 + 1400 * v : 90) * dt) % 360;
+  cSpin.setAttribute('transform', `rotate(${cAng.toFixed(1)})`);
+  if (active) { cAcc += .3 + 3 * v; while (cAcc >= 1) { spawn(); cAcc--; } }
+  for (const q of FX) {
+    if (q.l <= 0) continue;
+    q.vy += .22; q.x += q.vx; q.y += q.vy; q.l -= .025;
+    if (q.l <= 0) { q.el.setAttribute('r', 0); continue; }
+    q.el.setAttribute('cx', q.x.toFixed(1)); q.el.setAttribute('cy', q.y.toFixed(1)); q.el.setAttribute('r', (q.s * q.l).toFixed(2));
+  }
+  cutVel *= .9;
+  if (cutRun) requestAnimationFrame(cutFrame);
+}
+if (!reduce) new IntersectionObserver(es => es.forEach(e => { const was = cutRun; cutRun = e.isIntersecting; if (cutRun && !was) { cLast = 0; requestAnimationFrame(cutFrame); } })).observe(cutPin);
+
 /* ================= скрол і ресайз ================= */
 let ticking = false;
 function onScroll() {
-  vel += Math.abs(scrollY - lastY); lastY = scrollY;
-  if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); updSteps(); }); }
+  const dy = Math.abs(scrollY - lastY); vel += dy; cutVel += dy; lastY = scrollY;
+  if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); updSteps(); updCut(); }); }
 }
 addEventListener('scroll', onScroll, { passive: true });
 let rt = 0;
@@ -951,7 +1168,7 @@ addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { lay
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { layout(); });
 new MutationObserver(() => layout()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-renderDia(); renderCalc(); layout(); sizeSteps(); updSteps();
+renderDia(); renderCalc(); layout(); sizeSteps(); updSteps(); updCut();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sizeSteps(); updSteps(); });
 })();
 </script>
