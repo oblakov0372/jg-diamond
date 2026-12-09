@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="JG Diamond Drilling — диамантено пробиване и рязане на бетон в Пловдив. Калкулатор на цената по диаметър, материал и дебелина на стената.">
+<meta name="description" content="Отвори Ø12–500 мм за вентилация, канализация и климатици. Изрязване на врати и прозорци в носещи стени. Калкулатор на цената онлайн.">
+<meta name="theme-color" content="#E2E3DE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121618" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oblakov0372.github.io/jg-diamond/">
+<meta property="og:title" content="JG Diamond Drilling: диамантено пробиване и рязане на бетон, Пловдив">
+<meta property="og:description" content="Отвори Ø12–500 мм за вентилация, канализация и климатици. Изрязване на врати и прозорци в носещи стени. Калкулатор на цената онлайн.">
+<meta property="og:image" content="https://oblakov0372.github.io/jg-diamond/logo.jpg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<meta property="og:locale" content="bg_BG">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23111A27'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='16' text-anchor='middle'%3E%3Ctspan fill='%23D9981A'%3EJ%3C/tspan%3E%3Ctspan fill='%23C4CCCF'%3EG%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="logo-180.png">
 <title>JG Diamond Drilling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,14 +58,13 @@ a{color:inherit}
 .eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--f-body);padding:15px 20px;border-radius:3px;border:1.5px solid var(--fg);background:var(--fg);color:var(--bg);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
-.btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--fg)}
 .btn.ghost:hover{background:var(--fg);color:var(--bg)}
 .btn .o{width:14px;height:14px;border:2px solid currentColor;border-radius:50%;position:relative;flex:none}
 .btn .o::after{content:"";position:absolute;inset:-2px;border-top:2px solid currentColor;transform:rotate(-45deg) scaleX(1.3)}
 
 /* ---------- header ---------- */
-.top{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 95%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--f-display);letter-spacing:.06em}
 .logo .mark{font:800 21px/1 var(--f-display);letter-spacing:-.03em;padding:6px 7px 5px;border-radius:3px;background:var(--deep);color:var(--steel-2)}
@@ -66,7 +78,7 @@ a{color:inherit}
 
 /* ---------- drill hero ---------- */
 .drill{position:relative;height:240vh;background:var(--deep)}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--deep)}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--deep)}
 .stage>*{position:absolute}
 .through{inset:0;display:grid;place-items:center;text-align:center;color:var(--on-deep);pointer-events:none}
 .through .in{max-width:880px;padding:0 24px;opacity:0;transform:translateY(30px);will-change:transform,opacity}
@@ -76,23 +88,21 @@ a{color:inherit}
 .through .down{margin-top:26px;display:inline-block;font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--water-2)}
 #wall{inset:0;width:100%;height:100%}
 #hole{left:0;top:0;transform:scale(0);will-change:transform;pointer-events:none}
+#wet{left:0;top:0;opacity:0;will-change:opacity;pointer-events:none}
+#drip{left:0;top:0;transform:scaleY(0);transform-origin:50% 0;will-change:transform;pointer-events:none}
 #coreShadow{left:0;top:0;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.5),rgba(0,0,0,0) 68%);opacity:0;will-change:transform,opacity;pointer-events:none}
 #core{border-radius:50%;transform-origin:50% 50%;will-change:transform}
 #crown{pointer-events:none;overflow:visible;transform-origin:50% 50%;will-change:transform}
-#crown .tube{stroke:var(--steel)}
-#crown .tube-in{stroke:var(--deep)}
-#crown .seg{fill:var(--seg);stroke:var(--steel);stroke-width:.8}
-#crown .glint{fill:var(--steel-2)}
 #fx{inset:0;width:100%;height:100%;pointer-events:none}
 .hero{left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 92px);pointer-events:none;will-change:transform,opacity}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,560px) 1fr}
 .hero .copy{pointer-events:auto;display:grid;gap:22px;position:relative}
 .hero .copy::before{content:"";position:absolute;inset:-60px -120px -60px -400px;background:radial-gradient(closest-side,color-mix(in srgb,var(--wall) 85%,transparent),transparent);z-index:-1}
 .hero h1{font-size:clamp(36px,5.2vw,74px)}
-.hero h1 em{font-style:normal;color:var(--water)}
+.hero h1 em{font-style:normal}
 .hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:46ch;color:var(--fg)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-.hint{bottom:calc(22px + env(safe-area-inset-bottom,0px));left:0;right:0;pointer-events:none;will-change:opacity}
+.hint{top:calc(100vh - 50px - env(safe-area-inset-bottom,0px));top:calc(100svh - 50px - env(safe-area-inset-bottom,0px));left:0;right:0;pointer-events:none;will-change:opacity}
 .hint .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .phases{display:flex;gap:18px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .phases b{font-weight:500;color:inherit;transition:color .3s}
@@ -141,7 +151,7 @@ a{color:inherit}
 .rtxt{font:500 15px var(--f-mono);fill:var(--water-2)}
 .ruler line{stroke:var(--on-deep-muted)}
 .ruler text{font:12px var(--f-mono);fill:var(--on-deep-muted)}
-.dia h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.dia h2{font-size:clamp(34px,4.4vw,58px);margin-top:0}
 .dia .sub{margin-top:16px;color:var(--on-deep-muted);max-width:48ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .chip{font:500 14px/1 var(--f-body);padding:11px 13px;border-radius:3px;border:1px solid color-mix(in srgb,var(--on-deep) 28%,transparent);background:transparent;color:var(--on-deep);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
@@ -165,7 +175,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* ---------- calculator ---------- */
 .calc{padding-block:110px;scroll-margin-top:60px}
 .calc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
-.calc h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.calc h2{font-size:clamp(34px,4.4vw,58px);margin-top:0}
 .calc-head p{color:var(--muted);max-width:46ch}
 .calc-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);margin-top:48px;align-items:start}
 .field{display:grid;gap:12px;padding-block:22px;border-top:1px solid var(--line)}
@@ -229,8 +239,9 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
 .cut-pin{position:relative;height:200vh}
 .cut-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:60px}
 .cut-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.cut h2{font-size:clamp(32px,4.2vw,56px);margin-top:14px}
+.cut h2{font-size:clamp(32px,4.2vw,56px);margin-top:0}
 .cut .sub{margin-top:16px;color:var(--muted);max-width:46ch}
+.cut .sub b{color:var(--fg);font-weight:600}
 .cut-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:28px 0 0;background:var(--line);border:1px solid var(--line)}
 .cut-read div{background:var(--bg);padding:12px 14px;min-width:0}
 .cut-read dt{font:500 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -258,15 +269,14 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
 .dhub{fill:var(--seg)}
 .dbolt{fill:var(--spark)}
 .dguard{fill:var(--spark);opacity:.94}
-.fx-w{fill:var(--water)}
-.fx-d{fill:var(--wall-2)}
 .cut-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:24px 100px}
 .cut-list article{border-top:2px solid var(--fg);padding-top:16px;display:grid;gap:8px;align-content:start}
 .cut-list h3{font-size:21px;line-height:1.1}
 .cut-list p{color:var(--muted);font-size:15.5px}
 @media (max-width:899px){
   .cut-grid{grid-template-columns:1fr;gap:14px}
-  .cut .sub{display:none}
+  .cut .sub{margin-top:8px}
+  .cut .sub .more{display:none}
   .cut h2{font-size:30px}
   .cut-read{margin-top:14px}
   .cut-read div{padding:10px 12px}
@@ -275,13 +285,18 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
   .cut-list{grid-template-columns:1fr 1fr}
 }
 @media (max-width:599px){.cut-list{grid-template-columns:1fr;padding-bottom:80px}}
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px){
+  .cut-grid{grid-template-columns:1fr 1fr;align-items:center}
+  .cut-vis{width:min(100%, calc((100svh - 84px) * 400 / 420))}
+  .cut .sub .more{display:none}
+}
 @media (prefers-reduced-motion: reduce){.cut-pin{height:auto}.cut-stage{position:static;height:auto;padding-block:90px 20px}}
 
 /* ---------- process ---------- */
 .steps{position:relative;background:var(--bg-2);scroll-margin-top:60px}
 .steps .pin{padding-block:90px}
 .steps-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.steps h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.steps h2{font-size:clamp(34px,4.4vw,58px);margin-top:0}
 .progress{width:220px;height:3px;background:color-mix(in srgb,var(--fg) 15%,transparent);position:relative}
 .progress i{position:absolute;inset:0;background:var(--water);transform:scaleX(0);transform-origin:0 50%}
 .track{display:grid;gap:20px;margin-top:44px}
@@ -301,12 +316,11 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
 
 /* ---------- cores ---------- */
 .cores{padding-block:110px 100px;scroll-margin-top:60px}
-.cores h2{font-size:clamp(34px,4.4vw,58px);margin-top:14px}
+.cores h2{font-size:clamp(34px,4.4vw,58px);margin-top:0}
 .cores .sub{margin-top:14px;color:var(--muted);max-width:56ch}
 .shelf{margin-top:54px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 34px;padding-bottom:26px;border-bottom:2px solid var(--fg)}
 .core{display:grid;gap:12px;justify-items:start;max-width:170px;min-width:0}
 .core svg{display:block;overflow:visible;max-width:100%;height:auto;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
-.core:hover svg{transform:translateY(-8px) rotate(-2deg)}
 .core .c1{font:700 17px var(--f-display);font-variant-numeric:tabular-nums}
 .core .c2{font-size:13.5px;color:var(--muted);line-height:1.35}
 .rv.in{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--dl,0s)}
@@ -314,7 +328,7 @@ select,input[type=text],input[type=tel],textarea{font:500 16px var(--f-body);col
 
 /* ---------- compare ---------- */
 .vs{padding-block:20px 110px}
-.vs h2{font-size:clamp(30px,3.6vw,46px);margin-top:14px;max-width:20ch}
+.vs h2{font-size:clamp(30px,3.6vw,46px);margin-top:0;max-width:20ch}
 .tbl{margin-top:36px;overflow-x:auto;border:1px solid var(--line);border-radius:4px}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:15.5px}
 th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -329,9 +343,12 @@ td:nth-child(3)::before{content:"";display:inline-block;width:7px;height:7px;bor
 .order{background:var(--deep);color:var(--on-deep);padding-block:110px;scroll-margin-top:60px}
 .order .eyebrow{color:var(--water-2)}
 .order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-.order h2{font-size:clamp(38px,5vw,66px);margin-top:14px}
+.order h2{font-size:clamp(32px,4.2vw,54px);margin-top:0}
 .order .sub{margin-top:18px;color:var(--on-deep-muted);max-width:42ch}
 .phone{margin-top:30px;display:grid;gap:6px}
+.bizcard{display:flex;align-items:center;gap:20px;margin-top:32px}
+.bizcard .phone{margin-top:0}
+.brandimg{display:block;flex:none;width:clamp(96px,11vw,128px);height:auto;aspect-ratio:1;border-radius:8px}
 .phone .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-deep-muted)}
 .phone .v{text-decoration:none;font:700 clamp(26px,3vw,36px) var(--f-display);user-select:all}
 form{display:grid;gap:14px}
@@ -361,6 +378,62 @@ form label{display:grid;gap:7px;font-family:var(--f-mono);font-size:12px;letter-
 }
 footer{background:var(--deep);color:var(--on-deep-muted);border-top:1px solid color-mix(in srgb,var(--on-deep) 12%,transparent);padding-block:26px calc(26px + env(safe-area-inset-bottom,0px));font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- підписи: звичайний регістр, моноширинний лише на кресленнях ---------- */
+.readout dt,.field>.lbl,form label,.phone .k,thead th,.slider label,.cut-read dt,.dims2 label,.cap,.dia-vis figcaption,.phases,.scrolltip,.through .down{font-family:var(--f-body);font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none}
+.cap{color:var(--muted)}
+.where{font:600 15px/1.3 var(--f-body);color:var(--muted)}
+.panel .n{font:700 16px/1 var(--f-display);letter-spacing:0;color:var(--water)}
+.hero .cta .btn:not(.ghost){background:var(--water);border-color:var(--water);color:var(--bg)}
+.btn:active,.chip:active,.mat:active{transform:scale(.98)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#svh{position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+#dWall{position:absolute;left:0;top:0;width:100%;height:93.333%}
+.dia-vis svg{position:relative}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .core:hover svg{transform:translateY(-8px) rotate(-2deg)}
+}
+@media (pointer:coarse){
+  .chip{padding:14px 15px}
+  .mode{padding:14px 20px}
+  input[type=range]{height:44px}
+  .calc-head p,.fine{font-size:15px}
+}
+@media (max-width:899px){.dia-vis{max-width:540px}}
+@media (max-width:599px){.hero h1{font-size:clamp(29px,8.6vw,36px)}}
+@media (min-width:600px) and (max-width:899px) and (min-height:521px){.hero h1{font-size:clamp(44px,7.4vw,64px)}}
+@media (min-width:900px) and (max-height:640px){.hero .lead{display:none}}
+
+/* кроки: стрічка завжди вміщується між шапкою і низом екрана */
+.steps.h .pin{justify-content:flex-start;padding-block:84px 28px}
+.steps.h .steps-head{margin-top:auto}
+.steps.h .track{margin-bottom:auto}
+.steps.h .art{height:clamp(110px,28svh,280px);width:auto;max-width:100%}
+@media (min-width:900px) and (max-height:640px){.steps.h .track{margin-top:22px}.steps.h .art{height:clamp(90px,22svh,200px)}}
+
+/* телефон боком: заголовок ліворуч, коронка праворуч */
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px){
+  .hero{top:calc(env(safe-area-inset-top,0px) + 74px)}
+  .hero .wrap{grid-template-columns:minmax(0,50%) 1fr}
+  .hero h1{font-size:clamp(26px,4.4vw,40px)}
+  .hero .lead{display:none}
+  .hero .copy{gap:12px}
+  .gauge{display:none}
+  .dimline{display:block}
+  .through .big{font-size:clamp(48px,9vw,72px)}
+  .through p{margin-top:10px;font-size:15px}
+  .through .down{margin-top:12px}
+}
+
+/* сума калькулятора під пальцем, поки картки з розрахунком не видно */
+.calcbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--fg);color:var(--bg);transform:translateY(110%);transition:transform .25s ease;will-change:transform}
+.calcbar.on{transform:none}
+.calcbar span{font-size:13.5px;opacity:.75}
+.calcbar b{font:800 22px/1 var(--f-display);margin-right:auto;font-variant-numeric:tabular-nums}
+.calcbar button{font:600 14px/1 var(--f-body);padding:12px 14px;border-radius:3px;border:0;background:var(--bg);color:var(--fg);cursor:pointer}
+@media (min-width:900px){.calcbar{display:none}}
+@media (prefers-reduced-motion: reduce){.calcbar{transition:none}}
 </style>
 
 </head>
@@ -375,10 +448,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </header>
 
+<i id="svh" aria-hidden="true"></i>
 <main>
   <section class="drill" id="top" aria-label="Диамантено пробиване">
     <div class="stage">
       <canvas id="wall" aria-hidden="true"></canvas>
+      <canvas id="wet" aria-hidden="true"></canvas>
+      <canvas id="drip" aria-hidden="true"></canvas>
       <canvas id="hole" aria-hidden="true"></canvas>
       <div id="coreShadow" aria-hidden="true"></div>
       <canvas id="core" aria-hidden="true"></canvas>
@@ -404,8 +480,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="hero">
         <div class="wrap">
           <div class="copy">
-            <p class="eyebrow">JG Diamond Drilling · Пловдив и областта</p>
-            <h1>Диамантено пробиване <em>и&nbsp;рязане на&nbsp;бетон</em></h1>
+            <p class="where">Пловдив и областта</p>
+            <h1>Диамантено пробиване и&nbsp;рязане на&nbsp;бетон</h1>
             <p class="lead">Пробиваме отвори Ø12–500 мм за вентилация, канализация и климатици. Изрязваме врати и прозорци в носещи стени. Без удари и пукнатини, с вода вместо прах.</p>
             <div class="cta">
               <a class="btn" href="#calc"><span class="o" aria-hidden="true"></span>Изчислете цената</a>
@@ -426,11 +502,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="dia" id="diameter">
     <div class="wrap dia-grid">
       <figure class="dia-vis">
+        <canvas id="dWall" aria-hidden="true"></canvas>
         <svg viewBox="0 0 600 600" id="diaSvg" role="img" aria-label="Отвор в стената в мащаб до обикновен контакт">
-          <defs><pattern id="aggD" width="90" height="90" patternUnits="userSpaceOnUse"></pattern>
-            <radialGradient id="holeG" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--deep)"/><stop offset="1" style="stop-color:var(--deep-2)"/></radialGradient></defs>
-          <rect width="600" height="560" class="dwall"/>
-          <rect width="600" height="560" fill="url(#aggD)"/>
+          <defs><radialGradient id="holeG" cx="50%" cy="45%" r="60%"><stop offset="0" style="stop-color:var(--deep)"/><stop offset="1" style="stop-color:var(--deep-2)"/></radialGradient></defs>
           <g transform="translate(24 24)">
             <rect width="80" height="80" rx="9" class="sock"/>
             <circle cx="40" cy="40" r="26" class="sock-in"/>
@@ -449,7 +523,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <figcaption>Мащаб едно към едно с контакта. Деление на линийката 10 мм.</figcaption>
       </figure>
       <div class="dia-ui">
-        <p class="eyebrow">Ø · диаметър на коронката</p>
         <h2>Какво прекарваме през стената?</h2>
         <p class="sub">Изберете предназначение и ще подберем коронка с резерв за гилза и монтажна пяна. Или задайте свой размер с плъзгача.</p>
         <div class="chips" role="radiogroup" aria-label="Предназначение на отвора" id="purpose"></div>
@@ -475,9 +548,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="cut-stage">
         <div class="wrap cut-grid">
           <div class="cut-copy">
-            <p class="eyebrow">Рязане на бетон</p>
-            <h2>Нова врата в носеща стена за един ден</h2>
-            <p class="sub">Стенорезна машина с диамантен диск реже стоманобетон до 60 см от една страна. Ръбовете са равни, без къртене и без пукнатини в съседните стени.</p>
+            <h2>Рязане на бетон</h2>
+            <p class="sub"><b>Нова врата в носеща стена за един ден.</b><span class="more"> Стенорезната машина с диамантен диск реже стоманобетон до 60 см от едната страна. Ръбовете са равни, без къртене и без пукнатини в съседните стени.</span></p>
             <dl class="cut-read">
               <div><dt>Срез</dt><dd id="cLen">0,0 м</dd></div>
               <div><dt>Дълбочина</dt><dd>25 см</dd></div>
@@ -514,7 +586,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="calc" id="calc">
     <div class="wrap">
       <div class="calc-head">
-        <div><p class="eyebrow">Калкулатор</p><h2>Колко ще струва вашият отвор</h2></div>
+        <div><h2>Колко ще струва вашият отвор</h2></div>
         <p>Изберете услуга, материал и дебелина на стената. Пробиването смятаме на сантиметър дълбочина, рязането на линеен метър срез.</p>
       </div>
       <div class="modes" role="tablist" aria-label="Вид услуга"><button type="button" class="mode" role="tab" data-m="drill">Пробиване</button><button type="button" class="mode" role="tab" data-m="cut">Рязане</button></div>
@@ -530,7 +602,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <input type="range" id="wall-cm" min="5" max="150" step="1" value="25" aria-label="Дебелина на стената, см">
           </div>
           <div class="field" id="fDrill">
-            <div class="lbl"><span>Диаметър и брой</span><b id="calcD">Ø132 · R66</b></div>
+            <div class="lbl"><span>Диаметър и брой</span><b id="calcD">Ø132, R66</b></div>
             <div class="inline">
               <select id="calcDia" aria-label="Диаметър на коронката"></select>
               <div class="stepper" role="group" aria-label="Брой отвори">
@@ -558,7 +630,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div>
         <aside class="result" aria-live="polite">
           <div>
-            <p class="eyebrow">Ориентировъчно</p>
+            <p class="cap">Ориентировъчно</p>
             <div class="total" id="total">44<small>€</small></div>
           </div>
           <svg class="xsec" id="xsec" viewBox="0 0 360 230" role="img" aria-label="Разрез на стената с отвора"></svg>
@@ -573,32 +645,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="steps" id="process">
     <div class="pin">
       <div class="wrap steps-head">
-        <div><p class="eyebrow">Как работим</p><h2>Пет стъпки от маркирането до чистия под</h2></div>
+        <div><h2>Пет стъпки от маркирането до чистия под</h2></div>
         <div class="progress" aria-hidden="true"><i id="stepBar"></i></div>
       </div>
       <div class="track" id="track">
         <article class="panel">
-          <span class="n">01 · маркиране</span><h3>Пренасяме осите от проекта</h3>
+          <span class="n">1. Маркиране</span><h3>Пренасяме осите от проекта</h3>
           <p>С лазер отбелязваме центъра на отвора. С металотърсач проверяваме къде минават арматурата и кабелите.</p>
           <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect class="d" x="20" y="10" width="160" height="100"/><line class="d w" x1="100" y1="14" x2="100" y2="106"/><line class="d w" x1="24" y1="60" x2="176" y2="60"/><circle class="d s" cx="100" cy="60" r="26"/><path class="d" d="M150 96 l14 -8 l0 16 z"/></svg>
         </article>
         <article class="panel">
-          <span class="n">02 · стойка</span><h3>Монтираме стойката</h3>
+          <span class="n">2. Стойка</span><h3>Монтираме стойката</h3>
           <p>Закрепваме я с анкер или вакуумна основа. Коронката влиза точно под зададения ъгъл и не бие.</p>
           <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect class="d" x="40" y="96" width="90" height="12"/><line class="d" x1="60" y1="96" x2="60" y2="12"/><rect class="d" x="66" y="34" width="40" height="30" rx="3"/><rect class="d s" x="106" y="40" width="58" height="18"/><line class="d" x1="176" y1="6" x2="176" y2="114"/></svg>
         </article>
         <article class="panel">
-          <span class="n">03 · пробиване</span><h3>Режем с вода</h3>
+          <span class="n">3. Пробиване</span><h3>Режем с вода</h3>
           <p>Водата охлажда сегментите и превръща праха в шлам. Шлама веднага събираме с водна прахосмукачка.</p>
           <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><rect class="d" x="120" y="8" width="44" height="104"/><rect class="d s" x="58" y="42" width="92" height="36"/><path class="d w" d="M60 86 q4 10 0 16 M76 88 q4 10 0 16 M92 86 q4 10 0 16"/><line class="d" x1="20" y1="60" x2="58" y2="60"/></svg>
         </article>
         <article class="panel">
-          <span class="n">04 · ядка</span><h3>Изваждаме ядката цяла</h3>
+          <span class="n">4. Ядка</span><h3>Изваждаме ядката цяла</h3>
           <p>Бетонният цилиндър излиза на едно парче. Стените на отвора са равни, ръбовете гладки, без пукнатини наоколо.</p>
           <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><ellipse class="d" cx="70" cy="60" rx="12" ry="34"/><path class="d" d="M70 26 L150 26 M70 94 L150 94"/><ellipse class="d s" cx="150" cy="60" rx="12" ry="34"/><circle class="d w" cx="110" cy="50" r="3"/><circle class="d" cx="96" cy="72" r="2"/><circle class="d" cx="128" cy="78" r="2.5"/></svg>
         </article>
         <article class="panel">
-          <span class="n">05 · почистване</span><h3>Оставяме само отвора</h3>
+          <span class="n">5. Почистване</span><h3>Оставяме само отвора</h3>
           <p>Изнасяме ядките и шлама, избърсваме пода. Ако е нужно, веднага поставяме гилза за тръбата.</p>
           <svg class="art" viewBox="0 0 200 120" aria-hidden="true"><path class="d" d="M60 40 L70 108 L130 108 L140 40 Z"/><path class="d w" d="M66 58 q17 -8 34 0 t34 0"/><line class="d" x1="54" y1="40" x2="146" y2="40"/><path class="d s" d="M86 40 q14 -30 28 0"/></svg>
         </article>
@@ -608,7 +680,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section class="cores" id="cores">
     <div class="wrap">
-      <p class="eyebrow">Ядки · от последните обекти</p>
       <h2>Какво изваждаме от стените</h2>
       <p class="sub">Всички ядки тук са нарисувани в един мащаб: вижда се колко различни отвори правим за седмица.</p>
       <div class="shelf" id="shelf"></div>
@@ -617,7 +688,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section class="vs">
     <div class="wrap">
-      <p class="eyebrow">Защо не перфоратор</p>
       <h2>Ударно пробиване срещу диамантено</h2>
       <div class="tbl">
         <table>
@@ -638,10 +708,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="order" id="order">
     <div class="wrap order-grid">
       <div>
-        <p class="eyebrow">Заявка</p>
         <h2>Идваме с правилната машина за вашата стена</h2>
         <p class="sub">Обадете се или оставете телефон и ще ви върнем обаждане до 15 минути, за да уточним стената и часа.</p>
-        <div class="phone"><span class="k">Телефон</span><a class="v" href="tel:+359877430815">0877 430 815</a></div>
+        <div class="bizcard"><img class="brandimg" src="logo.jpg" alt="Лого на JG Diamond Drilling ЕООД" width="640" height="640" loading="lazy" decoding="async"><div class="phone"><span class="k">Телефон</span><a class="v" href="tel:+359877430815">0877 430 815</a></div></div>
       </div>
       <div>
         <form id="orderForm" novalidate>
@@ -662,8 +731,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
     </div>
   </section>
+<div class="calcbar" id="calcBar"><span>Ориентировъчно</span><b id="barTotal">44 €</b><button type="button" id="barGo">Виж сметката</button></div>
 </main>
-<footer><div class="wrap"><span>JG Diamond Drilling ЕООД · диамантено пробиване и рязане на бетон · Пловдив</span><span>Концепция на сайт. Цените в калкулатора са примерни.</span></div></footer>
+<footer><div class="wrap"><span>JG Diamond Drilling ЕООД, Пловдив. Диамантено пробиване и рязане на бетон.</span><span>Концепция на сайт. Цените в калкулатора са примерни.</span></div></footer>
 
 <script>
 (() => {
@@ -708,24 +778,40 @@ function concrete(ctx, w, h, seed) {
   for (let i = 0; i < w * h / 2000; i++) {
     const x = R() * w, y = R() * h; ctx.fillStyle = `rgba(0,0,0,${.22 + R() * .3})`; ctx.beginPath(); ctx.arc(x, y, .4 + R() * 1.4, 0, 7); ctx.fill();
   }
-  const id = ctx.getImageData(0, 0, ctx.canvas.width, ctx.canvas.height), d = id.data;
-  for (let i = 0; i < d.length; i += 4) { const n = (R() - .5) * 16; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
-  ctx.putImageData(id, 0, 0);
+  grain(ctx);
+}
+// зерно готовою плиткою: без попіксельного циклу по всьому полотну
+let grainTile = null;
+function grain(ctx) {
+  if (!grainTile) {
+    grainTile = document.createElement('canvas'); grainTile.width = grainTile.height = 192;
+    const g = grainTile.getContext('2d'), id = g.createImageData(192, 192), d = id.data, R = rng(7);
+    for (let i = 0; i < d.length; i += 4) { d[i] = d[i + 1] = d[i + 2] = R() < .5 ? 0 : 255; d[i + 3] = R() * 15; }
+    g.putImageData(id, 0, 0);
+  }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = ctx.createPattern(grainTile, 'repeat'); ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height); ctx.restore();
 }
 
 /* ================= HERO: свердління скролом ================= */
-const drill = $('#drill') || $('.drill'), stage = $('.stage'), wall = $('#wall'), core = $('#core'), crown = $('#crown'), fx = $('#fx');
-const through = $('.through'), thIn = $('.through .in'), hero = $('.hero'), hud = $('.hud'), dimline = $('#dimline'), gauge = $('#gauge');
+const drill = $('.drill'), stage = $('.stage'), wall = $('#wall'), wet = $('#wet'), drip = $('#drip'), core = $('#core'), crown = $('#crown'), fx = $('#fx');
+const thIn = $('.through .in'), hero = $('.hero'), heroCopy = $('.hero .copy'), hud = $('.hud'), dimline = $('#dimline'), gauge = $('#gauge');
 const gDepth = $('#gDepth'), gBar = $('#gBar'), gRpm = $('#gRpm'), gWater = $('#gWater'), tip = $('#scrolltip');
-const ph = [$('#ph1'), $('#ph2'), $('#ph3')];
-let W = 0, H = 0, DPR = 1, CX = 0, CY = 0, R = 0, K = 0, wctx, cctx, fctx, crot = null;
-const hole = $('#hole'), coreShadow = $('#coreShadow'), hintEl = $('.hint');
-let crownSc = 1, RM = 0, colW = [0, 0, 0], colS = [0, 0, 0], fxDirty = false, progS = 0;
+const ph = [$('#ph1'), $('#ph2'), $('#ph3')], hole = $('#hole'), coreShadow = $('#coreShadow'), hintEl = $('.hint'), svhEl = $('#svh');
+const mqLand = matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:560px)');
+const travel = new Map(), extraSize = [];
+let W = 0, H = 0, Hs = 0, DPR = 1, CX = 0, CY = 0, R = 0, K = 0, RM = 0, placeKey = '', fctx;
+let crownSc = 1, colW = [0, 0, 0], colS = [0, 0, 0], fxDirty = false, progS = 0, heroVis = true, phaseNow = -1;
+let prog = 0, vel = 0, lastY = scrollY, spin = 60, ang = 0, acc = 0, last = 0, running = false;
+const P = [];
 const st = (el, v) => { if (el.textContent !== v) el.textContent = v; };
 // доганяння скролу з лімітом швидкості: різкий свайп не проганяє сцену за пів секунди
 const chase = (cur, tgt, dt) => { const d = tgt - cur, f = (dt || 1 / 60); if (Math.abs(d) < .0004) return tgt; return cur + clamp(d * (1 - Math.pow(.86, f * 60)), -.5 * f, .5 * f); };
-let prog = 0, vel = 0, lastY = scrollY, spin = 60, ang = 0, acc = 0, last = 0, running = false;
-const P = [];
+// слабкий пристрій або режим енергозбереження (≤30 к/с): бризки вимикаються самі
+let lowFx = false, slowN = 0;
+const gov = dt => { if (lowFx || !dt) return; slowN = dt > .03 ? slowN + 1 : Math.max(0, slowN - 1); if (slowN > 24) { lowFx = true; P.length = 0; } };
+
+// шлях скролу сцени рахується від висоти самої сцени, а не innerHeight: панель адреси iOS не смикає прогрес
+function progressOf(el) { const total = travel.has(el) ? travel.get(el) : el.offsetHeight - innerHeight; return total > 0 ? clamp(-el.getBoundingClientRect().top / total, 0, 1) : 0; }
 
 function buildCrown() {
   const s = 2.4 * R, px = Math.round(s * DPR), u = R / 100 * DPR, k = K / R * 100;
@@ -733,7 +819,11 @@ function buildCrown() {
   Object.assign(crown.style, { width: s + 'px', height: s + 'px', left: CX - s / 2 + 'px', top: CY - s / 2 + 'px' });
   const g = crown.getContext('2d'), steel = cssv('--steel'), steel2 = cssv('--steel-2'), seg = cssv('--seg');
   g.translate(px / 2, px / 2);
-  g.strokeStyle = steel; g.lineWidth = k * u; g.beginPath(); g.arc(0, 0, (100 - k / 2) * u, 0, 7); g.stroke();
+  const sh = g.createRadialGradient(0, 0, 97 * u, 0, 0, 119 * u); sh.addColorStop(0, 'rgba(0,0,0,.32)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = sh; g.beginPath(); g.arc(0, 0, 119 * u, 0, 7); g.arc(0, 0, 97 * u, 0, 7, true); g.fill();   // контактна тінь на стіні
+  let metal = steel;                                              // два відблиски на трубі: видно, що коронка крутиться
+  if (g.createConicGradient) { metal = g.createConicGradient(0, 0, 0); [[0, steel], [.07, steel2], [.16, steel], [.5, steel], [.57, steel2], [.66, steel], [1, steel]].forEach(([o, c]) => metal.addColorStop(o, c)); }
+  g.strokeStyle = metal; g.lineWidth = k * u; g.beginPath(); g.arc(0, 0, (100 - k / 2) * u, 0, 7); g.stroke();
   for (let i = 0; i < 16; i++) {
     g.save(); g.rotate(i * Math.PI / 8);
     g.fillStyle = seg; g.strokeStyle = steel; g.lineWidth = .8 * u;
@@ -744,43 +834,77 @@ function buildCrown() {
   g.strokeStyle = cssv('--deep'); g.lineWidth = 1.4 * u; g.beginPath(); g.arc(0, 0, (100 - k) * u, 0, 7); g.stroke();
 }
 
-function layout() {
-  W = stage.clientWidth; H = stage.clientHeight; DPR = Math.min(2, devicePixelRatio || 1);
-  const desk = W >= 900;
-  R = desk ? Math.min(W, H) * .2 : Math.min(W * .22, H * .11, 150);
-  CX = desk ? W * .72 : W * .5; CY = desk ? H * .54 : H * .7;
-  K = Math.max(5, R * .06);
-  wall.width = Math.round(W * DPR); wall.height = Math.round(H * DPR);
-  wctx = wall.getContext('2d'); wctx.setTransform(DPR, 0, 0, DPR, 0, 0); concrete(wctx, W, H, 11);
-  through.style.setProperty('--tx', CX + 'px'); through.style.setProperty('--ty', CY + 'px');
-  const s = Math.ceil(2 * R * DPR); core.width = s; core.height = s;
-  Object.assign(core.style, { width: 2 * R + 'px', height: 2 * R + 'px', left: CX - R + 'px', top: CY - R + 'px' });
-  cctx = core.getContext('2d'); cctx.clearRect(0, 0, s, s); cctx.save(); cctx.beginPath(); cctx.arc(s / 2, s / 2, s / 2, 0, 7); cctx.clip();
-  cctx.drawImage(wall, (CX - R) * DPR, (CY - R) * DPR, 2 * R * DPR, 2 * R * DPR, 0, 0, s, s);
-  const g = cctx.createRadialGradient(s / 2, s / 2, s * .3, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
-  cctx.fillStyle = g; cctx.fillRect(0, 0, s, s); cctx.restore();
-  fx.width = W; fx.height = H; fctx = fx.getContext('2d');   // частинкам ретина не потрібна
-  colW = hex(cssv('--water')); colS = hex(cssv('--wall-2'));
-  RM = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 30;
-  const hp = Math.round(Math.min(2 * RM, 2400)); hole.width = hole.height = hp;
-  const hg = hole.getContext('2d'); hg.fillStyle = cssv('--deep'); hg.beginPath(); hg.arc(hp / 2, hp / 2, hp / 2, 0, 7); hg.fill();
-  Object.assign(hole.style, { width: 2 * RM + 'px', height: 2 * RM + 'px', left: CX - RM + 'px', top: CY - RM + 'px' });
-  const sh = 2.6 * R; Object.assign(coreShadow.style, { width: sh + 'px', height: sh + 'px', left: CX - sh / 2 + 'px', top: CY - sh / 2 + 'px' });
-  buildCrown();
-  Object.assign(dimline.style, { width: 2 * R + 'px', left: CX - R + 'px', top: CY - R * 1.2 - 26 + 'px' });
-  if (desk) Object.assign(gauge.style, { left: CX + R * 1.25 + 14 + 'px', top: CY - 40 + 'px', width: '' });
-  else Object.assign(gauge.style, { left: '16px', top: CY + R * 1.08 + 18 + 'px', width: W - 32 + 'px' });
-  P.length = 0;
-  progS = progressOf(drill);
-  update();
+// мокра пляма навколо отвору і патьоки вниз по стіні: з'являються разом із глибиною
+function buildWet() {
+  const w = Math.round(4 * R), g = wet.getContext('2d'); wet.width = w; wet.height = w;
+  Object.assign(wet.style, { width: w + 'px', height: w + 'px', left: CX - w / 2 + 'px', top: CY - w / 2 + 'px' });
+  const gr = g.createRadialGradient(w / 2, w / 2, R * .9, w / 2, w / 2, R * 1.95); gr.addColorStop(0, 'rgba(22,30,38,.34)'); gr.addColorStop(1, 'rgba(22,30,38,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, w, w);
+  const dw = Math.round(2.2 * R), dh = Math.round(3.4 * R), d = drip.getContext('2d'), Rn = rng(17); drip.width = dw; drip.height = dh;
+  Object.assign(drip.style, { width: dw + 'px', height: dh + 'px', left: CX - dw / 2 + 'px', top: CY + R * .75 + 'px' });
+  for (let i = 0; i < 5; i++) {                                   // патьок: вузький клин, м'який по краях
+    const x = dw * (.25 + .5 * Rn()), sw = R * (.03 + .06 * Rn()), len = dh * (.35 + .65 * Rn());
+    const lg = d.createLinearGradient(0, 0, 0, len); lg.addColorStop(0, 'rgba(22,30,38,.1)'); lg.addColorStop(1, 'rgba(22,30,38,0)');
+    d.fillStyle = lg;
+    for (let j = 0; j < 4; j++) { const hw = sw * (.5 + j * .45); d.beginPath(); d.moveTo(x - hw, 0); d.lineTo(x + hw, 0); d.lineTo(x + hw * .35, len); d.lineTo(x - hw * .35, len); d.fill(); }
+  }
 }
 
-function progressOf(el) { const r = el.getBoundingClientRect(), total = el.offsetHeight - innerHeight; return total > 0 ? clamp(-r.top / total, 0, 1) : 0; }
+function paintWall() {
+  DPR = Math.min(2, devicePixelRatio || 1, Math.sqrt(5e6 / Math.max(1, W * H)));
+  wall.width = Math.round(W * DPR); wall.height = Math.round(H * DPR);
+  const c = wall.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); concrete(c, W, H, 11);
+  fx.width = W; fx.height = H; fctx = fx.getContext('2d');       // частинкам ретина не потрібна
+  colW = hex(cssv('--water')); colS = hex(cssv('--wall-2'));
+}
+
+// розкладка сцени: на вузьких екранах коронка стає в смугу між заголовком і датчиками, якого б зросту не був телефон
+function place(force) {
+  const desk = W >= 900 || mqLand.matches, short = Hs < 520;
+  if (desk) { R = short ? Hs * .25 : Math.min(W, Hs) * .2; CX = W * .72; CY = short ? 60 + (Hs - 60) * .5 : Hs * .54; gauge.style.width = ''; }
+  else {
+    gauge.style.left = '16px'; gauge.style.width = W - 32 + 'px';
+    const top = hero.offsetTop + heroCopy.offsetHeight + 18, bottom = Hs - 60 - gauge.offsetHeight - 20, band = Math.max(0, bottom - top);
+    R = clamp(Math.min(W * .22, band / 2.3), 44, 150); CX = W * .5; CY = top + Math.max(band / 2, R * 1.15);
+  }
+  const key = [desk, R.toFixed(1), CX.toFixed(1), CY.toFixed(1)].join('|');
+  if (!force && key === placeKey) return;
+  placeKey = key; K = Math.max(5, R * .06);
+  const s = Math.ceil(2 * R * DPR), cc = core.getContext('2d'); core.width = s; core.height = s;
+  Object.assign(core.style, { width: 2 * R + 'px', height: 2 * R + 'px', left: CX - R + 'px', top: CY - R + 'px' });
+  cc.save(); cc.beginPath(); cc.arc(s / 2, s / 2, s / 2, 0, 7); cc.clip();
+  cc.drawImage(wall, (CX - R) * DPR, (CY - R) * DPR, 2 * R * DPR, 2 * R * DPR, 0, 0, s, s);
+  const g = cc.createRadialGradient(s / 2, s / 2, s * .3, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
+  cc.fillStyle = g; cc.fillRect(0, 0, s, s); cc.restore();
+  RM = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 30;
+  const hp = Math.round(Math.min(2 * RM, 2400)), hg = hole.getContext('2d'); hole.width = hole.height = hp;
+  const hgr = hg.createRadialGradient(hp / 2, hp / 2, 0, hp / 2, hp / 2, hp / 2); hgr.addColorStop(0, cssv('--deep-2')); hgr.addColorStop(.55, cssv('--deep')); hgr.addColorStop(1, cssv('--deep'));
+  hg.fillStyle = hgr; hg.beginPath(); hg.arc(hp / 2, hp / 2, hp / 2, 0, 7); hg.fill();
+  Object.assign(hole.style, { width: 2 * RM + 'px', height: 2 * RM + 'px', left: CX - RM + 'px', top: CY - RM + 'px' });
+  const sh = 2.6 * R; Object.assign(coreShadow.style, { width: sh + 'px', height: sh + 'px', left: CX - sh / 2 + 'px', top: CY - sh / 2 + 'px' });
+  buildCrown(); buildWet();
+  Object.assign(dimline.style, { width: 2 * R + 'px', left: CX - R + 'px', top: CY - R * 1.2 - 26 + 'px' });
+  if (desk) Object.assign(gauge.style, { left: CX + R * 1.25 + 14 + 'px', top: CY - 40 + 'px' });
+  else gauge.style.top = CY + R * 1.08 + 18 + 'px';
+  P.length = 0;
+}
+
+function layout(force) {
+  const w = stage.clientWidth, h = stage.clientHeight, sized = force || w !== W || h !== H;
+  W = w; H = h; Hs = Math.min(svhEl.offsetHeight || innerHeight, h);
+  travel.set(drill, drill.offsetHeight - h);
+  if (sized) paintWall();
+  place(sized);
+  if (sized || !running) progS = progressOf(drill);       // панель адреси iOS шле resize без зміни сцени: прогрес не смикаємо
+  update();
+}
 
 function update() {
   const p = prog = progS;
   const dP = inv(.02, .28, p), kg = K * inv(0, .04, p), pull = inv(.28, .38, p), ext = inv(.38, .58, p), open = ease(inv(.58, .9, p));
   hole.style.transform = `scale(${(p < .005 ? 0 : lerp(R, RM, open) / RM).toFixed(4)})`;
+  wet.style.opacity = dP.toFixed(3);
+  drip.style.transform = `scaleY(${dP.toFixed(3)})`;
   const e = ease(ext), sc = (R - kg) / R * (1 + .28 * e);
   core.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(e * 14).toFixed(1)}deg)`;
   coreShadow.style.transform = `translate(${(e * R * .25).toFixed(1)}px, ${(e * e * H * .75 + 34 * e).toFixed(1)}px)`;
@@ -792,16 +916,16 @@ function update() {
   thIn.style.transform = `translateY(${(30 * (1 - open)).toFixed(1)}px)`;
   hero.style.opacity = (1 - inv(.2, .36, p)).toFixed(3);
   hero.style.transform = `translateY(${(-50 * inv(.2, .36, p)).toFixed(1)}px)`;
+  const hv = p < .36; if (hv !== heroVis) { heroVis = hv; hero.style.visibility = hv ? '' : 'hidden'; }   // невидимі кнопки не ловлять дотик
   hud.style.opacity = (1 - inv(.42, .58, p)).toFixed(3);
   hintEl.style.opacity = (1 - inv(.7, .86, p)).toFixed(3);
   tip.style.visibility = p > .02 ? 'hidden' : 'visible';
-  const depth = Math.round(dP * 250);
-  st(gDepth, depth + ' мм');
+  st(gDepth, Math.round(dP * 250) + ' мм');
   gBar.style.transform = `scaleX(${dP.toFixed(3)})`;
   st(gRpm, p > .01 && p < .28 ? '590/мин' : '0');
   st(gWater, p < .28 ? 'подаване' : 'стоп');
   const phase = p < .28 ? 0 : p < .58 ? 1 : 2;
-  ph.forEach((b, i) => b.classList.toggle('on', i === phase));
+  if (phase !== phaseNow) { phaseNow = phase; ph.forEach((b, i) => b.classList.toggle('on', i === phase)); }
 }
 
 function emit() {
@@ -813,6 +937,7 @@ function emit() {
 
 function frame(t) {
   const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+  gov(dt);
   // скрол на iOS приходить ривками: прогрес плавно доганяє його щокадру
   const tgt = progressOf(drill), np = reduce ? tgt : chase(progS, tgt, dt);
   if (np !== progS) { progS = np; update(); }
@@ -821,7 +946,7 @@ function frame(t) {
   spin = lerp(spin, target, .06); ang = (ang + spin * dt) % 360;
   crown.style.transform = `rotate(${ang.toFixed(1)}deg) scale(${crownSc.toFixed(3)})`;
   if (fxDirty) fctx.clearRect(0, 0, W, H);
-  if (!reduce) {
+  if (!reduce && !lowFx) {
     acc += prog < .28 ? .25 + (drilling ? 1.6 : 0) + 7 * clamp(vel / 40, 0, 1) : 0;
     while (acc >= 1) { emit(); acc--; }
     const sw = rgba(colW, 1), ss = rgba(colS, 1);
@@ -873,10 +998,6 @@ const vcon = d => clamp(7 - d / 90, 1.2, 7);                    // см/хв у 
 
 // агрегат для SVG-стіни
 (function () {
-  const pat = $('#aggD'), R2 = rng(5); let s = '';
-  for (let i = 0; i < 60; i++) { const r = .8 + Math.pow(R2(), 3) * 5; s += `<ellipse cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * (.6 + R2() * .4)).toFixed(1)}" style="fill:var(--wall-2)" opacity="${(.35 + R2() * .4).toFixed(2)}"/>`; }
-  for (let i = 0; i < 26; i++) s += `<circle cx="${(R2() * 90).toFixed(1)}" cy="${(R2() * 90).toFixed(1)}" r="${(.5 + R2()).toFixed(1)}" style="fill:var(--deep)" opacity=".35"/>`;
-  pat.innerHTML = s;
   let ru = '';
   for (let x = 0; x <= 600; x += 10) {
     const big = x % 100 === 0, mid = x % 50 === 0;
@@ -902,20 +1023,36 @@ calcDia.addEventListener('change', () => { S.purpose = (PURPOSES.find(p => p.d =
 
 function setD(d) { S.d = d; renderDia(); renderCalc(); }
 
+const dWall = $('#dWall'); let dWallW = 0, dShown = 0, dTw = 0;
+function paintDia(force) {
+  const w = dWall.parentElement.clientWidth; if (!w || (!force && w === dWallW)) return;
+  dWallW = w; const d = Math.min(2, devicePixelRatio || 1), h = w * 560 / 600, c = dWall.getContext('2d');
+  dWall.width = Math.round(w * d); dWall.height = Math.round(h * d); c.setTransform(d, 0, 0, d, 0, 0); concrete(c, w, h, 31);
+}
+function drawDia(d) {
+  const r = d / 2, x1 = 300 - r, x2 = 300 + r, small = d < 90, dr = Math.round(d);
+  $('#dHole').setAttribute('r', r); $('#dRing').setAttribute('r', r);
+  $('#dDim').setAttribute('x1', x1); $('#dDim').setAttribute('x2', x2);
+  [['#dDimA', x1], ['#dDimB', x2]].forEach(([id, x]) => { $(id).setAttribute('x1', x); $(id).setAttribute('x2', x); });
+  $('#dDimT').setAttribute('y', small ? 290 - r - 14 : 280); $('#dDimT').textContent = `Ø${dr}`;
+  $('#dDimT').style.fill = small ? 'var(--fg)' : '';
+  $('#dRT').setAttribute('y', small ? 290 + r + 26 : 314); $('#dRT').textContent = `R ${fmt1(dr / 2).replace(',0', '')}`;
+  $('#dRT').style.fill = small ? 'var(--fg)' : '';
+}
+// отвір плавно доростає до нового діаметра
+function tweenDia(to) {
+  cancelAnimationFrame(dTw);
+  if (reduce || !dShown) { dShown = to; drawDia(to); return; }
+  const from = dShown, t0 = performance.now();
+  const step = t => { const k = clamp((t - t0) / 380, 0, 1); dShown = lerp(from, to, 1 - Math.pow(1 - k, 3)); drawDia(dShown); if (k < 1) dTw = requestAnimationFrame(step); };
+  dTw = requestAnimationFrame(step);
+}
 function renderDia() {
   const d = S.d, r = d / 2;
   $$('.chip', chipsBox).forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === S.purpose)));
   diaRange.value = CROWNS.indexOf(d);
   $('#diaVal').textContent = `Ø${d} мм`;
-  $('#dHole').setAttribute('r', r); $('#dRing').setAttribute('r', r);
-  const x1 = 300 - r, x2 = 300 + r;
-  $('#dDim').setAttribute('x1', x1); $('#dDim').setAttribute('x2', x2);
-  [['#dDimA', x1], ['#dDimB', x2]].forEach(([id, x]) => { $(id).setAttribute('x1', x); $(id).setAttribute('x2', x); });
-  const small = d < 90;
-  $('#dDimT').setAttribute('y', small ? 290 - r - 14 : 280); $('#dDimT').textContent = `Ø${d}`;
-  $('#dDimT').style.fill = small ? 'var(--fg)' : '';
-  $('#dRT').setAttribute('y', small ? 290 + r + 26 : 314); $('#dRT').textContent = `R ${fmt1(r).replace(',0', '')}`;
-  $('#dRT').style.fill = small ? 'var(--fg)' : '';
+  tweenDia(d);
   $('#rCrown').textContent = `Ø${d}×400`;
   $('#rRad').textContent = `${fmt1(r).replace(',0', '')} мм`;
   const n = segs(d); $('#rSeg').textContent = n ? `${n} бр.` : 'плътна';
@@ -1015,7 +1152,7 @@ function drawFront(m, len) {
   out += `<rect class="chan" x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${ow.toFixed(1)}" height="${oh.toFixed(1)}"/><path class="cutln" d="${d}"/>`;
   out += `<text x="180" y="${(oy - 7).toFixed(1)}" text-anchor="middle">${W} см</text>`;
   out += `<text x="${(ox - 6).toFixed(1)}" y="${(oy + oh / 2 + 4).toFixed(1)}" text-anchor="end">${H}</text>`;
-  out += `<text x="180" y="222" text-anchor="middle">срез ${fmt1(len)} м · стена ${S.wall} см</text>`;
+  out += `<text x="180" y="222" text-anchor="middle">срез ${fmt1(len)} м, стена ${S.wall} см</text>`;
   $('#xsec').innerHTML = out;
 }
 
@@ -1030,7 +1167,7 @@ function renderCalc() {
   const ex = (S.high ? 1.2 : 1) * (S.urgent ? 1.25 : 1);
   let L = '', N = '', sum, mins;
   if (!cut) {
-    calcDia.value = S.d; $('#calcD').textContent = `Ø${S.d} · R${fmt1(S.d / 2).replace(',0', '')}`;
+    calcDia.value = S.d; $('#calcD').textContent = `Ø${S.d}, R${fmt1(S.d / 2).replace(',0', '')}`;
     $('#qty').textContent = S.qty;
     const per = pcm(S.d) * m.k, hole = per * S.wall;
     sum = hole * S.qty * ex;
@@ -1064,25 +1201,37 @@ function renderCalc() {
   const time = mins >= 60 ? `${Math.floor(mins / 60)} ч ${mins % 60} мин` : `${mins} мин`;
   L += `<div class="m"><span>Време за работа</span><span>≈ ${time}</span></div>`;
   $('#lines').innerHTML = L; $('#notes').innerHTML = N;
-  countTo(Math.max(40, Math.round(sum)));
+  const total = Math.max(40, Math.round(sum));
+  countTo(total); st($('#barTotal'), fmt(total) + ' €');
 }
 
 /* ================= кроки: горизонтальний скрол ================= */
-const steps = $('#process'), track = $('#track'), stepBar = $('#stepBar');
+const steps = $('#process'), stepPin = $('.pin', steps), track = $('#track'), stepBar = $('#stepBar');
+let stepExtra = 0, stepS = 0, stepRun = false, stepSeen = false, stepLoop = false, stepLast = 0;
+function applySteps(p) {
+  stepBar.style.transform = `scaleX(${p.toFixed(3)})`;
+  if (stepExtra) track.style.transform = `translate3d(${(-p * stepExtra).toFixed(1)}px,0,0)`;
+}
+// стрічка кроків доганяє скрол щокадру: колесо миші не смикає її ривками
+function stepFrame(t) {
+  if (!stepRun) { stepLoop = false; return; }
+  const dt = Math.min(.05, (t - (stepLast || t)) / 1000); stepLast = t;
+  const d = progressOf(steps) - stepS;
+  if (d) { stepS = Math.abs(d) < .0003 ? stepS + d : stepS + d * (1 - Math.pow(.8, dt * 60 || 1)); applySteps(stepS); }
+  requestAnimationFrame(stepFrame);
+}
+function stepKick() { if (stepRun && !stepLoop) { stepLoop = true; stepLast = 0; requestAnimationFrame(stepFrame); } }
 function sizeSteps() {
   track.style.transform = '';
   const horiz = innerWidth >= 900 && !reduce;
   steps.classList.toggle('h', horiz);
-  if (horiz) { const extra = Math.max(0, track.scrollWidth - innerWidth); steps.style.height = (innerHeight + extra) + 'px'; }
-  else steps.style.height = '';
+  if (horiz) { stepExtra = Math.max(0, track.scrollWidth - innerWidth); steps.style.height = (stepPin.offsetHeight + stepExtra) + 'px'; travel.set(steps, stepExtra); }
+  else { stepExtra = 0; steps.style.height = ''; travel.delete(steps); }
+  stepRun = stepSeen && horiz; stepKick();
+  stepS = progressOf(steps); applySteps(stepS);
 }
-function updSteps() {
-  const p = progressOf(steps);
-  stepBar.style.transform = `scaleX(${p.toFixed(3)})`;
-  if (!steps.classList.contains('h')) return;
-  const extra = Math.max(0, track.scrollWidth - innerWidth);
-  track.style.transform = `translate3d(${(-p * extra).toFixed(1)}px,0,0)`;
-}
+function updSteps() { if (!stepRun) { stepS = progressOf(steps); applySteps(stepS); } }
+new IntersectionObserver(es => es.forEach(e => { stepSeen = e.isIntersecting; stepRun = stepSeen && steps.classList.contains('h'); stepKick(); })).observe(steps);
 if (!reduce) {
   document.documentElement.classList.add('js-draw');
   $$('.art .d').forEach(el => { try { el.style.setProperty('--len', Math.ceil(el.getTotalLength() + 2)); } catch (e) { el.style.setProperty('--len', 400); } });
@@ -1125,11 +1274,21 @@ if (!reduce) {
   $$('.rv').forEach(el => ro.observe(el));
 }
 
+/* сума під пальцем на телефоні */
+const calcBar = $('#calcBar'), calcIn = $('.calc-grid > div'), calcRes = $('.result'); let calcInV = false, calcResV = false;
+calcBar.inert = true;
+const calcIO = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.target === calcIn) calcInV = e.isIntersecting; else calcResV = e.isIntersecting; });
+  const on = calcInV && !calcResV; calcBar.classList.toggle('on', on); calcBar.inert = !on;
+}, { rootMargin: '-90px 0px -90px 0px' });
+calcIO.observe(calcIn); calcIO.observe(calcRes);
+$('#barGo').addEventListener('click', () => calcRes.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }));
+
 /* заявка */
 $('#orderForm').addEventListener('submit', e => { e.preventDefault(); $('#sent').hidden = false; });
 
 /* ================= рязане: диск по контуру скролом ================= */
-const cutPin = $('#cutPin'), cutFig = $('#cutFig'), cPath = $('#cPath'), cDisk = $('#cDisk'), cSpin = $('#cSpin');
+const cutPin = $('#cutPin'), cutStage = $('.cut-stage', cutPin), cutFig = $('#cutFig'), cPath = $('#cPath'), cDisk = $('#cDisk'), cSpin = $('#cSpin');
 const cWall = $('#cWall'), cBlock = $('#cBlock'), cDone = $('#cDone'), cLenEl = $('#cLen'), cfx = $('#cutFx'), cfctx = cfx.getContext('2d');
 const CL = cPath.getTotalLength();
 cPath.style.strokeDasharray = CL;
@@ -1140,12 +1299,14 @@ cPath.style.strokeDasharray = CL;
   cSpin.innerHTML = g + '<circle r="11" class="dhub"/><circle r="3.5" class="dbolt"/>';
 })();
 const CP = [];
-let cutP = -1, cutS = 0, cutVel = 0, cAng = 0, cAcc = 0, cLast = 0, cutRun = false, cPt = { x: 137, y: 400 }, cK = 1, cFW = 0, cFH = 0, cfxDirty = false;
+let cutP = -1, cutS = 0, cutVel = 0, cAng = 0, cAcc = 0, cLast = 0, cutRun = false, cPt = { x: 137, y: 400 }, cK = 1, cFW = 0, cFH = 0, cfxDirty = false, cCol = ['', '', ''];
 
 // стіна і вирізаний блок малюються один раз, далі рухаються лише transform/opacity
 function sizeCut(force) {
+  travel.set(cutPin, cutPin.offsetHeight - cutStage.offsetHeight);
   const fw = cutFig.clientWidth, fh = cutFig.clientHeight, d = Math.min(2, devicePixelRatio || 1);
-  if (!fw || (!force && fw === cFW && fh === cFH)) return;
+  if (!cutRun) cutS = reduce ? 1 : progressOf(cutPin);
+  if (!fw || (!force && fw === cFW && fh === cFH)) { cutP = -1; updCut(cutS); return; }
   cFW = fw; cFH = fh; cK = fw / 400;
   const wh = fh * 400 / 420;
   cWall.width = Math.round(fw * d); cWall.height = Math.round(wh * d);
@@ -1154,8 +1315,10 @@ function sizeCut(force) {
   cBlock.getContext('2d').drawImage(cWall, 137 * cK * d, 106 * cK * d, 126 * cK * d, 294 * cK * d, 0, 0, cBlock.width, cBlock.height);
   cfx.width = Math.round(fw); cfx.height = Math.round(fh);
   cDisk.style.width = cDisk.style.height = 132 * cK + 'px';
+  cCol = [rgba(hex(cssv('--water')), 1), rgba(hex(cssv('--wall-2')), 1), rgba(hex(cssv('--spark')), 1)];
   cutP = -1; updCut(cutS);
 }
+extraSize.push(sizeCut);
 
 function updCut(p) {
   if (p === cutP) return;
@@ -1171,27 +1334,29 @@ function updCut(p) {
   st(cLenEl, `${fmt1(c * 5.1)} м`);
 }
 
+// вода, шлам і трохи іскор від диска
 function spawnCut() {
-  const a = Math.PI * (.1 + Math.random() * .8), sp = (1.5 + Math.random() * 3) * cK * 1.3, dir = Math.random() < .5 ? 1 : -1, w = Math.random() < .65;
-  CP.push({ x: (cPt.x + Math.cos(a) * 54) * cK, y: (cPt.y + Math.sin(a) * 54) * cK, vx: -Math.sin(a) * sp * dir + (Math.random() - .5), vy: -Math.random() * 2.2, w, s: (w ? 1.2 + Math.random() * 1.4 : .8 + Math.random()) * cK * 1.3, l: 1 });
+  const a = Math.PI * (.1 + Math.random() * .8), dir = Math.random() < .5 ? 1 : -1, t = Math.random(), k = t < .5 ? 0 : t < .75 ? 1 : 2;
+  const sp = (1.5 + Math.random() * 3) * cK * (k === 2 ? 2.2 : 1.3);
+  CP.push({ x: (cPt.x + Math.cos(a) * 54) * cK, y: (cPt.y + Math.sin(a) * 54) * cK, vx: -Math.sin(a) * sp * dir + (Math.random() - .5), vy: -Math.random() * (k === 2 ? 4 : 2.2), k, s: (k === 0 ? 1.2 + Math.random() * 1.4 : k === 1 ? .8 + Math.random() : .7 + Math.random() * .6) * cK * 1.3, l: 1, d: k === 2 ? .05 : .025 });
   if (CP.length > 100) CP.shift();
 }
 
 function cutFrame(t) {
   const dt = Math.min(.05, (t - (cLast || t)) / 1000); cLast = t;
-  const tgt = progressOf(cutPin);
-  cutS = chase(cutS, tgt, dt);
+  gov(dt);
+  cutS = chase(cutS, progressOf(cutPin), dt);
   updCut(cutS);
   const active = cutS > .06 && cutS < .72, v = clamp(cutVel / 40, 0, 1);
   cAng = (cAng + (active ? 700 + 1400 * v : 90) * dt) % 360;
   cSpin.style.transform = `rotate(${cAng.toFixed(1)}deg)`;
   if (cfxDirty) cfctx.clearRect(0, 0, cfx.width, cfx.height);
-  if (active) { cAcc += .3 + 2.5 * v; while (cAcc >= 1) { spawnCut(); cAcc--; } }
-  const sw = rgba(colW, 1), ss = rgba(colS, 1);
+  if (lowFx) CP.length = 0;
+  else if (active) { cAcc += .3 + 2.5 * v; while (cAcc >= 1) { spawnCut(); cAcc--; } }
   for (let i = CP.length - 1; i >= 0; i--) {
-    const q = CP[i]; q.vy += .22; q.x += q.vx; q.y += q.vy; q.l -= .025;
+    const q = CP[i]; q.vy += .22; q.x += q.vx; q.y += q.vy; q.l -= q.d;
     if (q.l <= 0) { CP.splice(i, 1); continue; }
-    cfctx.globalAlpha = .85 * q.l; cfctx.fillStyle = q.w ? sw : ss; cfctx.fillRect(q.x - q.s, q.y - q.s, 2 * q.s, 2 * q.s);
+    cfctx.globalAlpha = (q.k === 2 ? 1 : .85) * q.l; cfctx.fillStyle = cCol[q.k]; cfctx.fillRect(q.x - q.s, q.y - q.s, 2 * q.s, 2 * q.s);
   }
   cfctx.globalAlpha = 1;
   cfxDirty = CP.length > 0;
@@ -1207,13 +1372,15 @@ function onScroll() {
   if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; updSteps(); }); }
 }
 addEventListener('scroll', onScroll, { passive: true });
+// force = перемалювати текстури (тема, перший запуск); без нього перемальовується лише те, що змінило розмір
+function relayout(force) { layout(force); paintDia(force); sizeSteps(); extraSize.forEach(f => f(force)); }
 let rt = 0;
-addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (stage.clientWidth !== W || stage.clientHeight !== H) layout(); sizeSteps(); updSteps(); sizeCut(); }, 150); });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { layout(); sizeCut(true); });
-new MutationObserver(() => { layout(); sizeCut(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => relayout(false), 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => relayout(true));
+new MutationObserver(() => relayout(true)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-renderDia(); renderCalc(); layout(); sizeSteps(); updSteps(); cutS = reduce ? 1 : progressOf(cutPin); sizeCut(true);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sizeSteps(); updSteps(); sizeCut(); });
+renderDia(); renderCalc(); relayout(true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => relayout(false));
 })();
 </script>
 
